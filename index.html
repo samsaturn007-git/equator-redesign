@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equator | Design, development, film and campaigns</title>
+<meta name="description" content="Explore four concept projects and five interactive experiments from Equator, a creative and technical agency working across design, development, film and campaigns.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Equator | Design, development, film and campaigns">
+<meta property="og:description" content="Explore four concept projects and five interactive experiments from Equator, a creative and technical agency working across design, development, film and campaigns.">
+<meta name="theme-color" content="#FBF6ED">
+<link rel="icon" href="data:,">
+<script>
+  // Establish the layout before the browser restores a saved scroll position.
+  document.documentElement.classList.add('js');
+  addEventListener('DOMContentLoaded', () => {
+    if (!window.EQ) document.documentElement.classList.remove('js');
+  }, { once: true });
+</script>
+<link rel="preload" href="assets/fonts/syne/Syne-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/spline-sans-mono/SplineSansMono-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.js","three/addons/":"./assets/vendor/three/addons/","postprocessing":"./assets/vendor/postprocessing/index.js","cannon-es":"./assets/vendor/cannon-es/cannon-es.js"}}</script>
+<script src="script.js" defer></script>
+<script src="lab.js" defer></script>
+<script src="assets/vendor/gsap/gsap.min.js" defer></script>
+<script src="assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
+<script src="motion.js" defer></script>
+<script src="scenes/main.js" type="module"></script>
+</head>
+<body>
+
+<a class="skip btn btn--primary" href="#hero-title">Skip to content</a>
+
+<header class="bar" data-bar data-theme="dark">
+  <a class="wordmark" href="#hero" data-agency>Equator</a>
+  <button class="btn btn--secondary js-only" type="button" data-menu-open aria-controls="menu" aria-haspopup="dialog">Menu <i class="ph ph-list" aria-hidden="true"></i></button>
+  <nav class="dock" aria-label="Shortcuts"><a data-nav href="#hero" aria-label="Home"><i class="ph ph-house" aria-hidden="true"></i></a>
+<a data-nav href="#agency_statement" aria-label="About Equator"><i class="ph ph-users" aria-hidden="true"></i></a>
+<a data-nav href="#selected_work" aria-label="Work"><i class="ph ph-stack" aria-hidden="true"></i></a>
+<a data-nav href="#enquiry" aria-label="Start a project"><i class="ph ph-chats-circle" aria-hidden="true"></i></a></nav>
+  <a class="btn btn--primary" href="#enquiry" data-floating>Start a project <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+</header>
+<details class="fallback"><summary>Menu</summary><nav><a data-nav href="#hero" aria-label="Home">Home</a>
+<a data-nav href="#agency_statement" aria-label="About Equator">About Equator</a>
+<a data-nav href="#selected_work" aria-label="Work">Work</a>
+<a data-nav href="#services" aria-label="Services">Services</a>
+<a data-nav href="#interactive_lab" aria-label="Lab">Lab</a>
+<a data-nav href="#film_showcase" aria-label="Film">Film</a>
+<a data-nav href="#campaign_in_focus" aria-label="Campaign">Campaign</a>
+<a data-nav href="#process" aria-label="Process">Process</a>
+<a data-nav href="#ways_to_work" aria-label="Ways to work">Ways to work</a>
+<a data-nav href="#questions" aria-label="Questions">Questions</a>
+<a data-nav href="#enquiry" aria-label="Start a project">Start a project</a></nav></details>
+<dialog class="menu" id="menu" data-menu data-theme="dark" aria-label="Menu">
+  <div class="menu__top">
+    <a class="wordmark" href="#hero" data-agency>Equator</a>
+    <button class="btn btn--secondary" type="button" data-dialog-close autofocus>Close menu <i class="ph ph-x" aria-hidden="true"></i></button>
+  </div>
+  <nav class="h2" aria-label="All sections"><a data-nav href="#hero" aria-label="Home">Home</a>
+<a data-nav href="#agency_statement" aria-label="About Equator">About Equator</a>
+<a data-nav href="#selected_work" aria-label="Work">Work</a>
+<a data-nav href="#services" aria-label="Services">Services</a>
+<a data-nav href="#interactive_lab" aria-label="Lab">Lab</a>
+<a data-nav href="#film_showcase" aria-label="Film">Film</a>
+<a data-nav href="#campaign_in_focus" aria-label="Campaign">Campaign</a>
+<a data-nav href="#process" aria-label="Process">Process</a>
+<a data-nav href="#ways_to_work" aria-label="Ways to work">Ways to work</a>
+<a data-nav href="#questions" aria-label="Questions">Questions</a></nav>
+  <a class="btn btn--primary" href="#enquiry" data-nav>Start a project <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+</dialog>
+<main id="main">
+
+<section id="hero" class="panel hero" data-reference-direction-id="canvasly-01-hero" data-layout-family="hero" data-theme="dark" data-lamp-panel="hero">
+  <div class="hero__copy">
+    <h1 class="display" id="hero-title" tabindex="-1">
+      <span class="wide-lines"><span class="line">We design, build,</span> <span class="line">film and <em>launch.</em></span></span>
+      <span class="phone-lines"><span class="line">We design,</span> <span class="line">build, film</span> <span class="line">and <em>launch.</em></span></span>
+    </h1>
+    <p>Equator brings design, development, film and campaigns together. Bring us the whole idea, or the one part you need.</p>
+  </div>
+  <div class="fan" role="group" aria-label="Studio prints" data-page="0">
+    <div class="print"><img src="assets/images/saltpan-cartons-portrait.webp" alt="Saltpan concept packaging" ></div>
+    <div class="print selector" data-theme="light" role="group" aria-label="Move the studio light">
+      <button class="fact" type="button" data-lamp-to="saltpan" data-lit-name="Saltpan, concept work" aria-pressed="true">Design<i class="ph ph-check" aria-hidden="true"></i></button>
+      <button class="fact" type="button" data-lamp-to="canopy" data-lit-name="Canopy, concept work" aria-pressed="false">Development<i class="ph ph-check" aria-hidden="true"></i></button>
+      <div class="phone-lines">      <button class="fact" type="button" data-lamp-to="ferry" data-lit-name="Night Ferry, concept work" aria-pressed="false">Film<i class="ph ph-check" aria-hidden="true"></i></button>
+      <button class="fact" type="button" data-lamp-to="dusk" data-lit-name="Long Dusk, concept work" aria-pressed="false">Campaigns<i class="ph ph-check" aria-hidden="true"></i></button>
+</div>
+    </div>
+    <div class="print studio">
+  <div class="lamp" data-lamp role="group" aria-label="Studio table in lamplight. Use the arrow keys to move the lamp.">
+    <div class="lamp__scene">
+      <picture class="lamp__dim">
+        <source media="(max-width: 767px)" srcset="assets/images/hero-studio-dim-tall.webp" width="1200" height="2500">
+        <img src="assets/images/hero-studio-dim-wide.webp" srcset="assets/images/small/hero-studio-dim-wide-1600.webp 1600w, assets/images/hero-studio-dim-wide.webp 2640w" sizes="98vw" width="2640" height="1600" alt="" draggable="false">
+      </picture>
+      <picture class="lamp__lit">
+        <source media="(max-width: 767px)" srcset="assets/images/hero-studio-lit-tall.webp" width="1200" height="2500">
+        <img src="assets/images/hero-studio-lit-wide.webp" srcset="assets/images/small/hero-studio-lit-wide-1600.webp 1600w, assets/images/hero-studio-lit-wide.webp 2640w" sizes="98vw" width="2640" height="1600" alt="A lamp-lit table with a boat model, salt cartons, a Long Dusk poster, wet leaves and a Canopy trail leaflet." fetchpriority="high" draggable="false">
+      </picture>
+      <canvas class="scene" data-scene="hero" aria-hidden="true"></canvas>
+    </div>
+  </div>
+
+      <button class="round js-only" aria-label="Inspect the studio table" data-inspect aria-haspopup="dialog"><i class="ph ph-corners-out" aria-hidden="true"></i></button>
+    </div>
+    <div class="print selector" role="group" aria-label="Move the studio light" data-theme="light">
+      <button class="fact" type="button" data-lamp-to="ferry" data-lit-name="Night Ferry, concept work" aria-pressed="false">Film<i class="ph ph-check" aria-hidden="true"></i></button>
+      <button class="fact" type="button" data-lamp-to="dusk" data-lit-name="Long Dusk, concept work" aria-pressed="false">Campaigns<i class="ph ph-check" aria-hidden="true"></i></button>
+    </div>
+    <div class="print"><img src="assets/images/long-dusk-poster.webp" alt="Long Dusk concept poster" ></div>
+  </div>
+  <div class="arrows js-only fan-arrows"><button class="round" type="button" data-fan-prev aria-label="Previous prints"><i class="ph ph-arrow-left" aria-hidden="true"></i></button><button class="round" type="button" data-fan-next aria-label="Next prints"><i class="ph ph-arrow-right" aria-hidden="true"></i></button></div>
+  <p class="hide" data-lit aria-live="polite">Saltpan, concept work</p>
+  <a class="btn btn--secondary" href="#selected_work" data-work>See the work <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+  <dialog class="inspect" data-theme="dark" aria-label="Explore the studio table">
+    <div class="menu__top"><p class="label">Concept work</p><button class="round" type="button" data-dialog-close aria-label="Close studio"><i class="ph ph-x" aria-hidden="true"></i></button></div>
+    <div data-enlarge></div>
+    <div class="choices">      <button class="fact" type="button" data-lamp-to="saltpan" data-lit-name="Saltpan, concept work" aria-pressed="true">Design<i class="ph ph-check" aria-hidden="true"></i></button>
+      <button class="fact" type="button" data-lamp-to="canopy" data-lit-name="Canopy, concept work" aria-pressed="false">Development<i class="ph ph-check" aria-hidden="true"></i></button>
+      <button class="fact" type="button" data-lamp-to="ferry" data-lit-name="Night Ferry, concept work" aria-pressed="false">Film<i class="ph ph-check" aria-hidden="true"></i></button>
+      <button class="fact" type="button" data-lamp-to="dusk" data-lit-name="Long Dusk, concept work" aria-pressed="false">Campaigns<i class="ph ph-check" aria-hidden="true"></i></button>
+</div>
+  </dialog>
+</section>
+
+<section id="agency_statement" class="statement wrap" data-reference-direction-id="canvasly-02-statement" data-layout-family="about" >
+  <h2 class="display" tabindex="-1">
+    <span class="line" data-reveal="rise">We <span class="samples"><img src="assets/images/service-detail-design.webp" alt="" loading="lazy"><img src="assets/images/service-detail-development.webp" alt="" loading="lazy"><img src="assets/images/service-detail-film.webp" alt="" loading="lazy"><img src="assets/images/service-detail-campaigns.webp" alt="" loading="lazy"></span> keep</span>
+    <span class="line" data-reveal="rise" data-delay="70">one <em>idea</em> in view,</span>
+    <span class="line" data-reveal="rise" data-delay="140">from the<span class="phone-lines"></span> first model</span>
+    <span class="line" data-reveal="rise" data-delay="210">to the final<span class="phone-lines"></span> frame.</span>
+  </h2>
+  <div class="comparison">
+    <figure data-reveal="media"><img src="assets/images/ferry-paper-model.webp" alt="White paper ferry on a workbench." loading="lazy"><figcaption>Paper model</figcaption></figure>
+    <figure data-reveal="media" data-delay="70"><div class="pair"><img src="assets/images/ferry-paper-model.webp" alt="" loading="lazy"><img src="assets/images/ferry-matching-still.webp" alt="The same hull under a lantern on dark water." loading="lazy"><canvas class="scene" data-scene="pair" aria-hidden="true"></canvas></div><figcaption>Night Ferry</figcaption></figure>
+    <div data-reveal="rise"><p class="h3">The same boat, twice. First a paper model, then a frame from Night Ferry, our concept film.</p><p>Design, development, film and campaigns share one brief and one direction.</p><a class="btn btn--secondary" href="#film_showcase" >See Night Ferry <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a></div>
+  </div>
+</section>
+<div class="panel" data-theme="dark">
+<section id="selected_work" class="work" data-reference-direction-id="canvasly-05-gallery" data-layout-family="feature" data-theme="dark" >
+  <div class="wheel">
+    <div class="opening"><h2 class="h1" tabindex="-1" data-reveal="rise">Four ideas<br>in practice.</h2>
+<p class="label">Concept work</p><div class="active-study" aria-live="polite"></div></div>
+    <div class="ring js-only">
+      <button type="button" data-tile-index="0" style="--angle:0deg;--orient:0deg" aria-pressed="false" aria-label="Saltpan view 1"><span data-reveal="media" data-delay="0"><img src="assets/images/saltpan-cartons-landscape.webp" alt="" loading="lazy"></span></button>
+      <button type="button" data-tile-index="1" style="--angle:30deg;--orient:0deg" aria-pressed="false" aria-label="Saltpan view 2"><span data-reveal="media" data-delay="0"><img src="assets/images/saltpan-one-carton.webp" alt="" loading="lazy"></span></button>
+      <button type="button" data-tile-index="2" style="--angle:60deg;--orient:-90deg" aria-pressed="false" aria-label="Saltpan view 3"><span data-reveal="media" data-delay="0"><img src="assets/images/saltpan-salt-texture.webp" alt="" loading="lazy"></span></button>
+      <button type="button" data-tile-index="3" style="--angle:90deg;--orient:-90deg" aria-pressed="false" aria-label="Canopy view 1"><span data-reveal="media" data-delay="60"><img src="assets/images/canopy-leaves-photo.webp" alt="" loading="lazy"></span></button>
+      <button type="button" data-tile-index="4" style="--angle:120deg;--orient:-90deg" aria-pressed="false" aria-label="Canopy view 2"><span data-reveal="media" data-delay="60"><img src="assets/images/service-detail-development.webp" alt="" loading="lazy"></span></button>
+      <button type="button" data-tile-index="5" style="--angle:150deg;--orient:-180deg" aria-pressed="false" aria-label="Canopy view 3"><span data-reveal="media" data-delay="60"><span data-guide><span class="guide__map"><img src="assets/images/canopy-leaves-photo.webp" alt="" loading="lazy"><canvas data-routes></canvas></span><span class="hide" data-count></span></span></span></button>
+      <button type="button" data-tile-index="6" style="--angle:180deg;--orient:-180deg" aria-pressed="false" aria-label="Night Ferry view 1"><span data-reveal="media" data-delay="120"><img src="assets/images/night-ferry-shot-01.webp" alt="" loading="lazy"></span></button>
+      <button type="button" data-tile-index="7" style="--angle:210deg;--orient:-180deg" aria-pressed="false" aria-label="Night Ferry view 2"><span data-reveal="media" data-delay="120"><img src="assets/images/night-ferry-shot-06.webp" alt="" loading="lazy"></span></button>
+      <button type="button" data-tile-index="8" style="--angle:240deg;--orient:-270deg" aria-pressed="false" aria-label="Night Ferry view 3"><span data-reveal="media" data-delay="120"><img src="assets/images/night-ferry-shot-08.webp" alt="" loading="lazy"></span></button>
+      <button type="button" data-tile-index="9" style="--angle:270deg;--orient:-270deg" aria-pressed="false" aria-label="Long Dusk view 1"><span data-reveal="media" data-delay="180"><img src="assets/images/long-dusk-poster.webp" alt="" loading="lazy"></span></button>
+      <button type="button" data-tile-index="10" style="--angle:300deg;--orient:-270deg" aria-pressed="false" aria-label="Long Dusk view 2"><span data-reveal="media" data-delay="180"><img src="assets/images/long-dusk-ticket-portrait.webp" alt="" loading="lazy"></span></button>
+      <button type="button" data-tile-index="11" style="--angle:330deg;--orient:-360deg" aria-pressed="false" aria-label="Long Dusk view 3"><span data-reveal="media" data-delay="180"><img src="assets/images/long-dusk-cinema-landscape.webp" alt="" loading="lazy"></span></button>
+    </div>
+  </div>
+<div class="arrows js-only work-arrows"><button class="round" type="button" data-work-prev aria-label="Previous study"><i class="ph ph-arrow-left" aria-hidden="true"></i></button><button class="round" type="button" data-work-next aria-label="Next study"><i class="ph ph-arrow-right" aria-hidden="true"></i></button></div>  <ul class="studies">
+    <li><p>Saltpan. Sea salt packaging with a pressed paper surface and an orange-red seal.</p><a class="btn btn--secondary" href="#saltpan_study" data-study>See Saltpan <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a></li>
+    <li><p>Canopy. A trail guide that helps you choose a walk by shade and distance.</p><a class="btn btn--secondary" href="#canopy_study" data-study>See Canopy <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a></li>
+    <li><p>Night Ferry. The last boat home, told in twelve silent shots.</p><a class="btn btn--secondary" href="#film_showcase" >See Night Ferry <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a></li>
+    <li><p>Long Dusk. An outdoor cinema season built around sunset.</p><a class="btn btn--secondary" href="#campaign_in_focus" >See Long Dusk <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a></li>
+  </ul>
+</section>
+<dialog class="study" id="saltpan_study" data-study-dialog data-theme="dark" aria-labelledby="saltpan-title">
+  <div class="study__bar">
+    <p class="label">Concept work</p>
+    <button class="round" type="button" data-dialog-close aria-label="Close Saltpan"><i class="ph ph-x" aria-hidden="true"></i></button>
+  </div>
+  <div class="study__grid">
+    <img class="study__set" data-study-picture src="assets/images/saltpan-cartons-landscape.webp" srcset="assets/images/small/saltpan-cartons-landscape-960.webp 960w, assets/images/saltpan-cartons-landscape.webp 1920w" sizes="(max-width: 767px) 92vw, 54vw" width="1920" height="1500" alt="Saltpan cartons in white and black among salt crystals on a pink ground." loading="lazy">
+    <div class="study__text">
+      <h2 class="h2" id="saltpan-title" tabindex="-1">Saltpan</h2>
+      <p>Cartons for a hand-harvested sea salt. The paper is pressed with salt crystals, and one orange-red seal holds it shut.</p>
+    </div>
+    <img class="study__one" src="assets/images/saltpan-one-carton.webp" srcset="assets/images/small/saltpan-one-carton-960.webp 960w, assets/images/saltpan-one-carton.webp 1600w" sizes="(max-width: 767px) 92vw, 38vw" width="1600" height="1200" alt="One white Saltpan carton lying on a cream surface beside a few salt crystals." loading="lazy">
+    <img class="study__salt" src="assets/images/saltpan-salt-texture.webp" srcset="assets/images/small/saltpan-salt-texture-960.webp 960w, assets/images/saltpan-salt-texture.webp 1600w" sizes="(max-width: 767px) 92vw, 54vw" width="1600" height="1200" alt="Close view of salt crystal shapes pressed into thick off-white paper, with part of an orange-red seal." loading="lazy">
+  </div>
+</dialog>
+
+<dialog class="study" id="canopy_study" data-study-dialog data-theme="dark" aria-labelledby="canopy-title">
+  <div class="study__bar">
+    <p class="label">Concept work</p>
+    <button class="round" type="button" data-dialog-close aria-label="Close Canopy"><i class="ph ph-x" aria-hidden="true"></i></button>
+  </div>
+  <div class="guide guide--large" data-guide data-theme="light">
+    <div class="guide__map" data-study-picture>
+      <img src="assets/images/canopy-leaves-photo.webp" srcset="assets/images/small/canopy-leaves-photo-1100.webp 1100w, assets/images/canopy-leaves-photo.webp 1500w" sizes="(max-width: 767px) 92vw, 54vw" width="1500" height="2000" alt="Dark green leaves covered in drops of water." loading="lazy">
+      <canvas data-routes aria-hidden="true"></canvas>
+      <span class="guide__tag mono" data-tag="ridge" style="left:58%;top:12%">Ridge Path</span>
+      <span class="guide__tag mono" data-tag="river" style="left:7%;top:40%">River Boardwalk</span>
+      <span class="guide__tag mono" data-tag="fig" style="left:26%;top:88%">Fig Loop</span>
+    </div>
+    <div class="guide__side">
+      <h2 class="h2" id="canopy-title" tabindex="-1">Canopy</h2>
+      <p>A trail guide that starts with shade.</p>
+      <div class="chips" role="group" aria-label="Filter walks">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-filter="short" aria-pressed="false">Short</button>
+        <button class="chip" type="button" data-filter="shaded" aria-pressed="false">Shaded</button>
+      </div>
+      <p class="mono guide__count" data-count role="status">3 walks</p>
+      <ul class="walks">
+        <li data-walk="fig"><button type="button" disabled aria-pressed="true"><span>Fig Loop</span><span class="mono">2.1 km</span><span class="mono">Open</span></button></li>
+        <li data-walk="river"><button type="button" disabled aria-pressed="false"><span>River Boardwalk</span><span class="mono">3.4 km</span><span class="mono">Open</span></button></li>
+        <li data-walk="ridge"><button type="button" disabled aria-pressed="false"><span>Ridge Path</span><span class="mono">6.0 km</span><span class="mono">Closed</span></button></li>
+      </ul>
+    </div>
+  </div>
+</dialog>
+
+
+<section id="services" class="services wrap" data-reference-direction-id="fabrica-04-benefits" data-layout-family="feature" data-theme="dark" >
+  <div class="services__head"><p class="label">Services</p><h2 class="h2" tabindex="-1" data-reveal="rise">Choose one service,<br>or bring all four <em>together</em>.</h2>
+</div>
+  <div class="services__body">
+    <p class="services__intro h3">Each service can stand alone. When you need several, we work from the same brief.</p>
+    <ul class="services__list" data-services>
+      <li class="service is-open" data-service="design">
+        <h3 class="service__name" data-reveal="rise"><button type="button" disabled aria-expanded="true" aria-controls="service-design"><span>Design</span><i class="ph ph-minus" aria-hidden="true"></i></button></h3>
+        <div class="service__fold" id="service-design"><div class="service__inner">
+          <div class="service__text">
+            <p class="h3">Shape the identity and everything it appears on.</p>
+            <p class="service__gets">Brand identity, packaging, art direction and interface design.</p>
+          </div>
+          <div class="preview" data-preview>
+            <div class="frame preview__frame">
+              <img class="is-on close-up" src="assets/images/service-detail-design.webp" srcset="assets/images/small/service-detail-design-720.webp 720w, assets/images/service-detail-design.webp 1200w" sizes="(max-width: 767px) 132vw, 72vw" width="1200" height="1200" alt="Orange-red seal folded over the edge of a salt carton." loading="lazy" draggable="false" style="--zoom:1.5;--from:100% 0%;--at:50% 50%;--at-s:50% 40%">
+              <img src="assets/images/process-work-table.webp" srcset="assets/images/small/process-work-table-800.webp 800w, assets/images/process-work-table.webp 1600w" sizes="(max-width: 767px) 88vw, 48vw" width="1600" height="1600" alt="Work table from above with carton sheets, a paper boat, a colour strip and a small lantern." loading="lazy" draggable="false" style="--at-s:50% 70%">
+              <img src="assets/images/saltpan-cartons-portrait.webp" srcset="assets/images/small/saltpan-cartons-portrait-640.webp 640w, assets/images/saltpan-cartons-portrait.webp 1080w" sizes="(max-width: 767px) 88vw, 38vw" width="1080" height="1890" alt="White and pink Saltpan salt cartons with orange-red seals, standing on a black carton." loading="lazy" draggable="false" style="--at:50% 60%;--at-s:50% 33%">
+            </div>
+          </div>
+        </div></div>
+      </li>
+      <li class="service" data-service="development">
+        <h3 class="service__name" data-reveal="rise" data-delay="70"><button type="button" disabled aria-expanded="false" aria-controls="service-development"><span>Development</span><i class="ph ph-plus" aria-hidden="true"></i></button></h3>
+        <div class="service__fold" id="service-development"><div class="service__inner">
+          <div class="service__text">
+            <p class="h3">Build the places people visit and use.</p>
+            <p class="service__gets">Websites, web apps, online shops and prototypes.</p>
+          </div>
+          <div class="preview preview--live">
+            <div class="guide guide--small" data-guide data-theme="light">
+              <div class="guide__map">
+                <img src="assets/images/canopy-leaves-photo.webp" srcset="assets/images/small/canopy-leaves-photo-750.webp 750w, assets/images/small/canopy-leaves-photo-1100.webp 1100w" sizes="(max-width: 767px) 88vw, 38vw" width="1500" height="2000" alt="Dark green leaves covered in drops of water." loading="lazy">
+                <canvas data-routes aria-hidden="true"></canvas>
+              </div>
+              <div class="guide__side">
+                <div class="guide__row">
+                  <div class="chips" role="group" aria-label="Filter walks">
+                    <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+                    <button class="chip" type="button" data-filter="short" aria-pressed="false">Short</button>
+                    <button class="chip" type="button" data-filter="shaded" aria-pressed="false">Shaded</button>
+                  </div>
+                  <p class="mono guide__count" data-count role="status">3 walks</p>
+                </div>
+                <ul class="walks">
+                  <li data-walk="fig"><button type="button" disabled aria-pressed="true"><span>Fig Loop</span><span class="mono">2.1 km</span><span class="mono">Open</span></button></li>
+                  <li data-walk="river"><button type="button" disabled aria-pressed="false"><span>River Boardwalk</span><span class="mono">3.4 km</span><span class="mono">Open</span></button></li>
+                  <li data-walk="ridge"><button type="button" disabled aria-pressed="false"><span>Ridge Path</span><span class="mono">6.0 km</span><span class="mono">Closed</span></button></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div></div>
+      </li>
+      <li class="service" data-service="film">
+        <h3 class="service__name" data-reveal="rise" data-delay="140"><button type="button" disabled aria-expanded="false" aria-controls="service-film"><span>Film</span><i class="ph ph-plus" aria-hidden="true"></i></button></h3>
+        <div class="service__fold" id="service-film"><div class="service__inner">
+          <div class="service__text">
+            <p class="h3">Tell the story in moving images.</p>
+            <p class="service__gets">Brand films, product films, animation and photography.</p>
+          </div>
+          <div class="preview" data-preview>
+            <div class="frame preview__frame">
+              <img class="is-on" src="assets/images/night-ferry-shot-09.webp" width="2400" height="1005" alt="The lamp, close up." loading="lazy" draggable="false" style="--at:29% 50%">
+              <img src="assets/images/night-ferry-shot-01.webp" width="2400" height="1005" alt="The lamp on the jetty." loading="lazy" draggable="false" style="--at:4% 50%">
+              <img src="assets/images/night-ferry-shot-06.webp" width="2400" height="1005" alt="The bow cuts through the water." loading="lazy" draggable="false" style="--at:29% 50%">
+            </div>
+          </div>
+        </div></div>
+      </li>
+      <li class="service" data-service="campaigns">
+        <h3 class="service__name" data-reveal="rise" data-delay="210"><button type="button" disabled aria-expanded="false" aria-controls="service-campaigns"><span>Campaigns</span><i class="ph ph-plus" aria-hidden="true"></i></button></h3>
+        <div class="service__fold" id="service-campaigns"><div class="service__inner">
+          <div class="service__text">
+            <p class="h3">Carry one idea across a launch.</p>
+            <p class="service__gets">Campaign concepts, launch films, posters and social series.</p>
+          </div>
+          <div class="preview" data-preview>
+            <div class="frame preview__frame">
+              <img class="is-on" src="assets/images/long-dusk-poster.webp" srcset="assets/images/small/long-dusk-poster-640.webp 640w, assets/images/long-dusk-poster.webp 1080w" sizes="(max-width: 767px) 88vw, 38vw" width="1080" height="1890" alt="Orange-red Long Dusk poster with a black chair casting a very long shadow." loading="lazy" draggable="false" style="--at:50% 0%">
+              <img src="assets/images/long-dusk-ticket-portrait.webp" srcset="assets/images/small/long-dusk-ticket-portrait-640.webp 640w, assets/images/long-dusk-ticket-portrait.webp 1080w" sizes="(max-width: 767px) 88vw, 38vw" width="1080" height="1890" alt="Folded Long Dusk programme that darkens panel by panel, with an orange-red ticket on blue linen." loading="lazy" draggable="false" style="--at:50% 78%;--at-s:50% 93%">
+              <img src="assets/images/long-dusk-trailer-still.webp" srcset="assets/images/small/long-dusk-trailer-still-640.webp 640w, assets/images/long-dusk-trailer-still.webp 1260w" sizes="(max-width: 767px) 88vw, 38vw" width="1260" height="1500" alt="Empty chairs facing a pale outdoor screen at dusk." loading="lazy" draggable="false">
+            </div>
+          </div>
+        </div></div>
+      </li>
+    </ul>
+    <div class="board js-only" data-board-view aria-hidden="true"><canvas class="scene" data-scene="services"></canvas></div>
+    <a class="btn btn--primary services__cta" href="#enquiry">Start a project <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+  </div>
+</section>
+</div>
+
+<section id="interactive_lab" class="collection lab wrap" data-reference-direction-id="meridian-06-case-studies" data-layout-family="feature" data-lab>
+  <div class="intro"><p class="label">Studio experiments</p><h2 class="h1" tabindex="-1" data-reveal="rise">Please <em>touch</em><br>the work.</h2>
+</div>
+  <noscript><p>These five experiments need JavaScript to respond to touch and keyboard input.</p></noscript>
+  <div class="tiles units">
+    <article id="lab_salt" data-reveal="media" data-delay="0">
+      <button disabled data-exp="salt" aria-controls="lab_stage" aria-expanded="false" aria-pressed="false">
+        <span class="preview-art" data-theme="dark"><canvas aria-hidden="true" data-theme="dark"></canvas><span class="round"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span></span>
+        <span class="label">Salt</span><span class="h3">Hold to pour. Watch the grains settle into a slope.</span>
+        <span class="btn btn--secondary js-only">Try Salt <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+      </button>
+    </article>
+    <article id="lab_weight" data-reveal="media" data-delay="70">
+      <button disabled data-exp="weight" aria-controls="lab_stage" aria-expanded="false" aria-pressed="false">
+        <span class="preview-art" data-theme="dark"><canvas aria-hidden="true" data-theme="dark"></canvas><span class="round"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span></span>
+        <span class="label">Weight</span><span class="h3">Type a word and move across it to change the weight of each letter.</span>
+        <span class="btn btn--secondary js-only">Try Weight <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+      </button>
+    </article>
+    <article id="lab_wake" data-reveal="media" data-delay="140">
+      <button disabled data-exp="wake" aria-controls="lab_stage" aria-expanded="false" aria-pressed="false">
+        <span class="preview-art" data-theme="dark"><canvas aria-hidden="true" data-theme="dark"></canvas><span class="round"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span></span>
+        <span class="label">Wake</span><span class="h3">Draw across the water and see where the ripples meet.</span>
+        <span class="btn btn--secondary js-only">Try Wake <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+      </button>
+    </article>
+    <article id="lab_shadow" data-reveal="media" data-delay="210">
+      <button disabled data-exp="shadow" aria-controls="lab_stage" aria-expanded="false" aria-pressed="false">
+        <span class="preview-art" data-theme="dark"><canvas aria-hidden="true" data-theme="dark"></canvas><span class="round"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span></span>
+        <span class="label">Shadow</span><span class="h3">Move the sun to stretch a chair’s shadow.</span>
+        <span class="btn btn--secondary js-only">Try Shadow <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+      </button>
+    </article>
+    <article id="lab_stack" data-reveal="media" data-delay="210">
+      <button disabled data-exp="stack" aria-controls="lab_stage" aria-expanded="false" aria-pressed="false">
+        <span class="preview-art" data-theme="dark"><canvas aria-hidden="true" data-theme="dark"></canvas><img src="assets/images/saltpan-carton-state-sealed.webp" alt="" loading="lazy"><span class="round"><i class="ph ph-arrow-up-right" aria-hidden="true"></i></span></span>
+        <span class="label">Stack</span><span class="h3">Pick up a carton and see how high you can build.</span>
+        <span class="btn btn--secondary js-only">Try Stack <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span>
+      </button>
+    </article>
+  </div>
+<div class="arrows js-only lab-arrows"><button class="round" type="button" data-lab-prev aria-label="Previous experiments"><i class="ph ph-arrow-left" aria-hidden="true"></i></button><button class="round" type="button" data-lab-next aria-label="Next experiments"><i class="ph ph-arrow-right" aria-hidden="true"></i></button></div>  <noscript>The experiments need JavaScript.</noscript>
+  <div id="lab_stage" hidden>
+    <div class="lab__live">
+    <div class="lab__stage frame" data-theme="dark" data-stage-frame>
+      <div class="stage" data-stage role="group" aria-label="Salt experiment">
+        <canvas data-canvas aria-hidden="true"></canvas>
+        <canvas class="scene" data-scene="stack" aria-hidden="true"></canvas>
+        <p class="stage__off" data-stack-off hidden><img src="assets/images/saltpan-carton-state-sealed.webp" alt="A sealed Saltpan carton." loading="lazy"><span data-stack-reason></span></p>
+        <div class="stage__word" data-word aria-hidden="true" hidden></div>
+      </div>
+      <button class="round stage__exit" type="button" data-lab-exit aria-label="Exit full screen"><i class="ph ph-corners-in" aria-hidden="true"></i></button>
+      <label class="stage__tool" data-tool="weight" hidden><span>Your word</span><input type="text" maxlength="10" value="Weight" autocomplete="off" autocapitalize="off" spellcheck="false" data-word-input></label>
+      <label class="stage__tool" data-tool="shadow" hidden><span>Sun height</span><input type="range" min="0" max="50" step="1" value="14" data-sun></label>
+    </div>
+    <div class="lab__says muted" aria-live="polite">
+      <p data-says="salt">Salt. Press and hold to pour. The grains find their own slope.</p>
+      <p data-says="weight">Weight. Type a word, then move across it. Letters grow heavier as you get close.</p>
+      <p data-says="wake">Wake. Draw across the water and watch the ripples meet.</p>
+      <p data-says="shadow">Shadow. Drag the sun and stretch the chair’s shadow until it gets dark.</p>
+      <p data-says="stack">Stack. Pick up a salt carton, let it go and see how high you can build.</p>
+    </div>
+  </div>
+
+  <div class="lab__desk js-only">
+    <div class="tools" role="group" aria-label="Experiment controls">
+      <button type="button" data-lab-reset><span class="round"><i class="ph ph-arrow-counter-clockwise" aria-hidden="true"></i></span><span>Reset</span></button>
+      <button type="button" data-lab-shuffle><span class="round"><i class="ph ph-shuffle" aria-hidden="true"></i></span><span>Shuffle</span></button>
+      <button type="button" data-lab-pause><span class="round"><i class="ph ph-pause" aria-hidden="true"></i></span><span>Pause</span></button>
+      <button type="button" data-lab-full><span class="round"><i class="ph ph-corners-out" aria-hidden="true"></i></span><span>Full screen</span></button>
+    </div>
+    <dl class="facts">
+      <div><dt class="mono">Try</dt><dd data-fact="try">Press and hold anywhere on the stage</dd></div>
+      <div><dt class="mono">Keys</dt><dd data-fact="keys">Hold Space to pour, arrows move the spout</dd></div>
+      <div><dt class="mono">Studying</dt><dd data-fact="studying">How loose grains find their slope</dd></div>
+      <div><dt class="mono">On stage</dt><dd class="mono" data-fact="live">0 grains</dd></div>
+    </dl>
+  </div>
+    <button class="btn btn--secondary" data-lab-close>Close experiment</button>
+  </div>
+</section>
+
+<section id="film_showcase" class="panel film" data-reference-direction-id="meridian-03-introduction" data-layout-family="about" data-theme="dark" data-film data-lamp-panel="film">
+  <div class="film__title" data-film-title>
+    <div class="lamp" data-lamp role="group" aria-label="The ferry at dusk. Use the arrow keys to move the lantern light.">
+      <div class="lamp__scene">
+        <picture class="lamp__dim">
+          <source media="(max-width: 767px), (min-width: 1200px)" srcset="assets/images/small/night-ferry-title-dim-tall-900.webp 900w, assets/images/night-ferry-title-dim-tall.webp 1500w" sizes="98vw" width="1500" height="2000">
+          <img src="assets/images/night-ferry-title-dim-wide.webp" srcset="assets/images/small/night-ferry-title-dim-wide-1600.webp 1600w, assets/images/night-ferry-title-dim-wide.webp 2528w" sizes="98vw" width="2528" height="1600" alt="" loading="lazy" draggable="false">
+        </picture>
+        <picture class="lamp__lit">
+          <source media="(max-width: 767px), (min-width: 1200px)" srcset="assets/images/small/night-ferry-title-lit-tall-900.webp 900w, assets/images/night-ferry-title-lit-tall.webp 1500w" sizes="98vw" width="1500" height="2000">
+          <img src="assets/images/night-ferry-title-lit-wide.webp" srcset="assets/images/small/night-ferry-title-lit-wide-1600.webp 1600w, assets/images/night-ferry-title-lit-wide.webp 2528w" sizes="98vw" width="2528" height="1600" alt="A small wooden ferry with one lit lantern on a dark lake at dusk." loading="lazy" draggable="false">
+        </picture>
+        <canvas class="scene" data-scene="film" aria-hidden="true"></canvas>
+      </div>
+    </div>
+    <div class="film__copy">
+      <p class="label">Concept film</p>
+      <h2 class="h1" tabindex="-1" data-reveal="rise">Night Ferry.<br>The last boat<br><em>home</em>.</h2>
+
+      <div><p class="h3">One boat crosses the water after dark. The lamp on board is the only light we follow.</p><p>Twelve shots. 42 seconds. No dialogue or soundtrack.</p>
+      <button class="btn btn--primary js-only" type="button" data-film-open aria-controls="night_ferry_player">Play the film <i class="ph ph-play" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </div>
+  <div class="player" id="night_ferry_player" data-player role="group" aria-label="Night Ferry, silent concept film" hidden>
+    <div class="player__screen" data-screen></div>
+    <p class="mono player__shot" data-shot></p>
+    <div class="player__desk">
+      <div class="player__keys">
+        <button class="round" type="button" data-prev aria-label="Previous shot"><i class="ph ph-skip-back" aria-hidden="true"></i></button>
+        <button class="round round--accent" type="button" data-play aria-label="Play"><i class="ph ph-play" aria-hidden="true"></i></button>
+        <button class="round" type="button" data-next aria-label="Next shot"><i class="ph ph-skip-forward" aria-hidden="true"></i></button>
+      </div>
+      <ol class="player__marks" data-marks></ol>
+      <label class="player__range"><span class="hide">Shot</span><input type="range" min="1" max="12" step="1" value="1" data-range></label>
+      <p class="mono player__time"><span data-now>0:00</span> / <span data-total>0:42</span></p>
+      <div class="player__exit">
+        <button class="round" type="button" data-full aria-label="Full screen"><i class="ph ph-corners-out" aria-hidden="true"></i></button>
+        <button class="round" type="button" data-film-close aria-label="Close the film"><i class="ph ph-x" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <noscript><ol class="film__stills">
+    <li><img src="assets/images/small/night-ferry-shot-01-1040.webp" alt="The lamp on the jetty." width="1040" height="436"></li>
+    <li><img src="assets/images/small/night-ferry-shot-04-1040.webp" alt="The boat leaves the jetty." width="1040" height="436"></li>
+    <li><img src="assets/images/small/night-ferry-shot-09-1040.webp" alt="The lamp, close up." width="1040" height="436"></li>
+    <li><img src="assets/images/small/night-ferry-shot-12-1040.webp" alt="The lamp, left burning." width="1040" height="436"></li>
+  </ol></noscript>
+</section>
+
+<section id="campaign_in_focus" class="campaign" data-reference-direction-id="canvasly-07-testimonials" data-layout-family="social_proof" data-campaign>
+  <div class="intro"><h2 class="h1" tabindex="-1" data-reveal="rise">Long Dusk.<br>Cinema at <em>sunset</em>.</h2>
+<p>Concept campaign. Choose an evening and see how sunset changes the programme.</p>
+      <fieldset class="evening js-only">
+        <legend class="hide">Choose an evening. Every piece follows the sunset.</legend>
+        <div class="switch switch--3" data-switch>
+          <label><input type="radio" name="evening" value="thu"><span><span aria-hidden="true">Thu</span><span class="hide">Thursday</span></span></label>
+          <label><input type="radio" name="evening" value="fri" checked><span><span aria-hidden="true">Fri</span><span class="hide">Friday</span></span></label>
+          <label><input type="radio" name="evening" value="sat"><span><span aria-hidden="true">Sat</span><span class="hide">Saturday</span></span></label>
+        </div>
+        <p class="hide" role="status" data-evening-says></p>
+      </fieldset>
+  </div>
+  <div class="strip" data-strip role="region" aria-label="Long Dusk in five formats">
+    <ul data-deal>
+      <li style="--i:0" data-reveal="media" data-delay="0">
+        <div class="frame format"><img src="assets/images/long-dusk-poster.webp" srcset="assets/images/small/long-dusk-poster-640.webp 640w, assets/images/long-dusk-poster.webp 1080w" sizes="(max-width: 767px) 74vw, (max-width: 1199px) 38vw, 28vw" width="1080" height="1890" alt="Orange-red Long Dusk poster with a black chair casting a very long shadow." loading="lazy" draggable="false" style="--at:50% 0%"></div>
+        <button class="caption" aria-pressed="false"><strong class="h3">Poster</strong><span>One chair casts the longest shadow of the day.</span><span class="mono" data-when>Fri, 20:39</span></button>
+      </li>
+      <li style="--i:1" data-reveal="media" data-delay="60">
+        <div class="frame format"><picture><source media="(max-width:767px)" srcset="assets/images/long-dusk-ticket-flat.webp"><img src="assets/images/long-dusk-ticket-portrait.webp" srcset="assets/images/small/long-dusk-ticket-portrait-640.webp 640w, assets/images/long-dusk-ticket-portrait.webp 1080w" sizes="(max-width: 767px) 74vw, (max-width: 1199px) 38vw, 28vw" width="1080" height="1890" alt="Folded Long Dusk programme that darkens panel by panel, with an orange-red ticket on blue linen." loading="lazy" draggable="false" style="--at:50% 70%">
+          </picture><p class="fold js-only" data-fold data-theme="dark"><i class="ph ph-arrow-left" aria-hidden="true"></i><span data-fold-day>Fri</span></p></div>
+        <button class="caption" aria-pressed="false"><strong class="h3">Identity</strong><span>A ticket and programme darken with every fold.</span></button>
+      </li>
+      <li style="--i:2" data-reveal="media" data-delay="120">
+        <div class="frame format"><div class="site" data-theme="dark" data-programme>
+          <div class="site__top"><p>Long Dusk</p><p class="mono">Concept site</p></div>
+          <div class="site__show" data-show aria-live="off">
+            <p class="h3" data-film-name>Paper Harbour</p>
+            <p class="site__time" data-film-time>20:39</p>
+          </div>
+          <div class="site__days js-only" role="group" aria-label="Evening">
+            <button class="chip" type="button" data-day="thu" aria-pressed="false">Thu</button>
+            <button class="chip" type="button" data-day="fri" aria-pressed="true">Fri</button>
+            <button class="chip" type="button" data-day="sat" aria-pressed="false">Sat</button>
+          </div>
+          <noscript><p>Thu, The Orchard Road, 20:41. Fri, Paper Harbour, 20:39. Sat, Nine Swallows, 20:37.</p></noscript>
+        </div></div>
+        <button class="caption" aria-pressed="true"><strong class="h3">Website</strong><span>The evening’s film starts at sunset.</span></button>
+      </li>
+      <li style="--i:3" data-reveal="media" data-delay="180">
+        <div class="frame format"><img src="assets/images/long-dusk-trailer-still.webp" srcset="assets/images/small/long-dusk-trailer-still-640.webp 640w, assets/images/long-dusk-trailer-still.webp 1260w" sizes="(max-width: 767px) 74vw, (max-width: 1199px) 38vw, 28vw" width="1260" height="1500" alt="Empty chairs facing a pale outdoor screen at dusk." loading="lazy" draggable="false"></div>
+        <button class="caption" aria-pressed="false"><strong class="h3">Film</strong><span>Empty chairs, a blank screen and the last of the light.</span></button>
+      </li>
+      <li style="--i:4" data-reveal="media" data-delay="240">
+        <div class="frame format"><div class="social" data-social data-day="fri">
+          <noscript><img src="assets/images/long-dusk-social-story.webp" alt="" loading="lazy"></noscript><canvas data-chair aria-hidden="true"></canvas>
+          <p class="social__name h3">Long Dusk</p>
+          <p class="social__time" data-social-time>20:39</p>
+        </div></div>
+        <button class="caption" aria-pressed="false"><strong class="h3">Social</strong><span>A daily countdown to sunset.</span></button>
+      </li>
+    </ul>
+  </div>
+<div class="arrows js-only strip-arrows"><button class="round" type="button" data-strip-prev aria-label="Previous format"><i class="ph ph-arrow-left" aria-hidden="true"></i></button><button class="round" type="button" data-strip-next aria-label="Next format"><i class="ph ph-arrow-right" aria-hidden="true"></i></button></div>
+</section>
+
+<section id="process" class="panel process" data-reference-direction-id="canvasly-03-approach" data-layout-family="how_it_works" data-theme="dark" data-process>
+  <div class="process__grid wrap">
+    <div class="collage">
+      <div data-print data-reveal="media" data-delay="0"><img src="assets/images/process-brief-portrait.webp" srcset="assets/images/small/process-brief-portrait-640.webp 640w, assets/images/process-brief-portrait.webp 1136w" sizes="(max-width: 767px) 40vw, 24vw" width="1136" height="1600" alt="Paper boat, flat carton sheets and a lit lantern on a wooden work table." loading="lazy">  <div class="process__carton" data-carton>
+    <canvas class="scene" data-scene="process" aria-hidden="true"></canvas>
+    <img class="is-on" src="assets/images/saltpan-carton-state-flat.webp" width="1200" height="1200" alt="Saltpan carton as a flat printed sheet." loading="lazy">
+    <img src="assets/images/saltpan-carton-state-folding.webp" width="1200" height="1200" alt="Saltpan carton half folded, with its flaps open." loading="lazy">
+    <img src="assets/images/saltpan-carton-state-sealed.webp" width="1200" height="1200" alt="Closed Saltpan carton with its orange-red seal." loading="lazy">
+  </div>
+</div>
+      <div data-print data-reveal="media" data-delay="70"><img src="assets/images/process-production-portrait.webp" srcset="assets/images/small/process-production-portrait-640.webp 640w, assets/images/process-production-portrait.webp 1136w" sizes="(max-width: 767px) 40vw, 24vw" width="1136" height="1600" alt="White paper model of a ferry under an orange-red desk lamp." loading="lazy"></div>
+      <div data-print data-reveal="media" data-delay="140"><img src="assets/images/process-launch-portrait.webp" srcset="assets/images/small/process-launch-portrait-640.webp 640w, assets/images/process-launch-portrait.webp 1136w" sizes="(max-width: 767px) 40vw, 24vw" width="1136" height="1600" alt="Green shelves filled with Saltpan cartons, with one empty place in the middle row." loading="lazy"></div>
+    </div>
+    <div class="process__text"><h2 class="h1" tabindex="-1" data-reveal="rise">Agree the brief.<br>Make it <em>together</em>. <span class="line">Launch and hand over.</span></h2>
+      <div data-notes>
+        <p class="process__note">Brief and direction. We agree who the work is for, what it needs to do and the idea behind it.</p>
+        <p class="process__note">Production. Design, development and filming run alongside each other. You see the work while it can still change.</p>
+        <p class="process__note">Launch. We check the pieces together, put them live and hand over the files and guidance you need.</p>
+      </div>
+    <a class="btn btn--primary" href="#enquiry">Start a project <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+  <div class="process__steps in js-only">
+    <div class="steps" role="group" aria-label="Steps" data-steps>
+      <button type="button" aria-pressed="true">Brief<span class="steps__rest"> and direction</span><span class="steps__bar" aria-hidden="true"></span></button>
+      <button type="button" aria-pressed="false">Production<span class="steps__bar" aria-hidden="true"></span></button>
+      <button type="button" aria-pressed="false">Launch<span class="steps__bar" aria-hidden="true"></span></button>
+    </div>
+  </div>
+    </div>
+  </div>
+</section>
+
+<section id="ways_to_work" class="ways collection wrap" data-reference-direction-id="meridian-06-case-studies" data-layout-family="feature" data-ways>
+  <div class="intro">
+    <fieldset class="ways__switch js-only">
+      <legend class="hide">Show in every card</legend>
+      <div class="switch" data-switch>
+        <label><input type="radio" name="ways" value="get" checked><span>What you get</span></label>
+        <label><input type="radio" name="ways" value="need"><span>What we need</span></label>
+      </div>
+    </fieldset>
+<h2 class="h1" tabindex="-1" data-reveal="rise">Three ways<br>to work with us.</h2>
+  </div>
+  <ul class="ways__list units">
+    <li class="way" data-way="Single discipline" style="--n:0" data-reveal="media" data-delay="0">
+      <div class="preview-art"><img src="assets/images/ways-one-carton.webp" alt="Single discipline" loading="lazy"></div>
+      <h3 class="label">Single discipline</h3><p class="h3">One clear need.</p>
+      <div class="way__board">
+        <div data-face="get"><h4 class="hide">What you get</h4>
+          <ul>
+            <li><i class="ph ph-circles-four" aria-hidden="true"></i>One service</li>
+            <li><i class="ph ph-target" aria-hidden="true"></i>One agreed scope</li>
+            <li><i class="ph ph-package" aria-hidden="true"></i>Finished files and a handover</li>
+          </ul></div>
+        <div data-face="need"><h4 class="hide">What we need</h4>
+          <ul>
+            <li><i class="ph ph-file-text" aria-hidden="true"></i>A short brief</li>
+            <li><i class="ph ph-folder-open" aria-hidden="true"></i>Any brand files you have</li>
+            <li><i class="ph ph-users" aria-hidden="true"></i>One person who can approve the work</li>
+          </ul></div>
+      </div>
+      <a class="btn btn--secondary" href="#enquiry" data-way-pick aria-label="Start a project, Single discipline">Start a project <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+    </li>
+    <li class="way" data-way="Integrated launch" style="--n:1" data-reveal="media" data-delay="70">
+      <div class="preview-art"><img src="assets/images/ways-carton-set.webp" alt="Integrated launch" loading="lazy"></div>
+      <h3 class="label">Integrated launch</h3><p class="h3">Something new to put out into the world.</p>
+      <div class="way__board">
+        <div data-face="get"><h4 class="hide">What you get</h4>
+          <ul>
+            <li><i class="ph ph-stack" aria-hidden="true"></i>All four disciplines</li>
+            <li><i class="ph ph-compass" aria-hidden="true"></i>One shared direction</li>
+            <li><i class="ph ph-list-checks" aria-hidden="true"></i>One launch plan</li>
+          </ul></div>
+        <div data-face="need"><h4 class="hide">What we need</h4>
+          <ul>
+            <li><i class="ph ph-target" aria-hidden="true"></i>The goal of the launch</li>
+            <li><i class="ph ph-calendar-blank" aria-hidden="true"></i>Your date if there is one</li>
+            <li><i class="ph ph-users" aria-hidden="true"></i>The people who will decide</li>
+          </ul></div>
+      </div>
+      <a class="btn btn--secondary" href="#enquiry" data-way-pick aria-label="Start a project, Integrated launch">Start a project <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+    </li>
+    <li class="way" data-way="Ongoing partnership" style="--n:2" data-reveal="media" data-delay="140">
+      <div class="preview-art"><img src="assets/images/ways-carton-shelf.webp" alt="Ongoing partnership" loading="lazy"></div>
+      <h3 class="label">Ongoing partnership</h3><p class="h3">Work that keeps moving.</p>
+      <div class="way__board">
+        <div data-face="get"><h4 class="hide">What you get</h4>
+          <ul>
+            <li><i class="ph ph-calendar-blank" aria-hidden="true"></i>Planned rounds of work</li>
+            <li><i class="ph ph-shuffle" aria-hidden="true"></i>A mix of services that can change</li>
+            <li><i class="ph ph-compass" aria-hidden="true"></i>One direction throughout</li>
+          </ul></div>
+        <div data-face="need"><h4 class="hide">What we need</h4>
+          <ul>
+            <li><i class="ph ph-file-text" aria-hidden="true"></i>A list of what is coming up</li>
+            <li><i class="ph ph-key" aria-hidden="true"></i>Access to what exists</li>
+            <li><i class="ph ph-chats-circle" aria-hidden="true"></i>A regular time to talk</li>
+          </ul></div>
+      </div>
+      <a class="btn btn--secondary" href="#enquiry" data-way-pick aria-label="Start a project, Ongoing partnership">Start a project <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+    </li>
+  </ul>
+</section>
+
+<section id="questions" class="faq wrap" data-reference-direction-id="fabrica-13-faq" data-layout-family="faq" >
+  <div><h2 class="display" tabindex="-1" data-reveal="rise">FAQ.</h2>
+<p>Good things to ask first. If yours is missing, include it in your enquiry.</p></div>
+  <div class="questions">
+    <details open><summary>Can we hire you for just one thing?<i class="ph ph-plus" aria-hidden="true"></i></summary><p>Yes. Design, development, film and campaigns can each stand alone. If another service would help, we’ll explain why. You decide.</p></details>
+    <details><summary>Can you work with our own team?<i class="ph ph-plus" aria-hidden="true"></i></summary><p>Yes. We can work alongside your designers, developers or marketing team. We agree who makes each decision at the start.</p></details>
+    <details><summary>How do the four services fit together?<i class="ph ph-plus" aria-hidden="true"></i></summary><p>We start with one brief. The identity can shape the film as we make it, and the film can shape how we plan the website.</p></details>
+    <details><summary>What does a project cost?<i class="ph ph-plus" aria-hidden="true"></i></summary><p>It depends on the scope. Tell us what you need and any budget you have in mind. We agree a price before work starts.</p></details>
+    <details><summary>What should we send first?<i class="ph ph-plus" aria-hidden="true"></i></summary><p>A few lines are enough. Tell us what you’re making, who it’s for and when it needs to be ready.</p></details>
+  </div>
+</section>
+
+<section id="enquiry" class="panel enquiry" data-reference-direction-id="fabrica-15-contact" data-layout-family="cta" data-theme="dark" >
+  <form id="enquiry_form" class="ask wrap" data-form novalidate>
+    <div class="prompt" data-theme="dark">
+      <h2 class="display" id="enquiry-title" tabindex="-1">What are<br>you <em>making?</em></h2>
+      <div class="choices" data-ask-words role="group" aria-label="Services needed">
+        <span>It needs</span>
+        <label><input type="checkbox" name="services" value="Design"><span>design <i class="ph ph-check" aria-hidden="true"></i></span></label>
+        <label><input type="checkbox" name="services" value="Development"><span>development <i class="ph ph-check" aria-hidden="true"></i></span></label>
+        <label><input type="checkbox" name="services" value="Film"><span>film <i class="ph ph-check" aria-hidden="true"></i></span></label>
+        <label><input type="checkbox" name="services" value="Campaigns"><span>campaigns <i class="ph ph-check" aria-hidden="true"></i></span></label>
+      </div>
+      <p>Choose any that apply.</p>
+    </div>
+    <div class="ask__form" data-fields data-theme="light">
+      <h3 class="h3 wide-lines">Tell us what you have in mind.</h3>
+      <div class="field">
+        <label for="f-name">Name</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+        <p class="field__error" id="e-name" hidden></p>
+      </div>
+      <div class="field">
+        <label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-email">
+        <p class="field__error" id="e-email" hidden></p>
+      </div>
+      <div class="field field--wide">
+        <label for="f-about">About the project</label>
+        <p class="field__hint" id="h-about">A few lines about the idea, who it’s for and when you need it.</p>
+        <textarea id="f-about" name="about" rows="4" required aria-describedby="h-about e-about"></textarea>
+        <p class="field__error" id="e-about" hidden></p>
+      </div>
+      <div class="ask__send">
+        <button class="btn btn--primary js-only" type="submit" data-send><span>Send enquiry</span> <i class="ph ph-arrow-up-right" aria-hidden="true"></i></button>
+        <div class="ask__status" role="status" data-status></div>
+        <button class="btn btn--secondary" type="button" data-copy id="enquiry_copy" hidden><span>Copy enquiry</span> <i class="ph ph-copy" aria-hidden="true"></i></button>
+        <noscript><p>The enquiry form needs JavaScript to send.</p></noscript>
+      </div>
+    </div>
+    <h3 class="h1 compact-prompt">Tell us what you have in mind.</h3>
+    <div class="guidance"><p><strong><i class="ph ph-file-text" aria-hidden="true"></i> Your starting point</strong>Tell us what you already have.</p>
+      <p><strong><i class="ph ph-calendar-blank" aria-hidden="true"></i> Your deadline</strong>Include a date if you have one.</p>
+    </div>
+    <div class="engagement" data-theme="light">
+      <img src="assets/images/process-work-table.webp" alt="Paper ferry and print samples on our worktable." loading="lazy">
+      <div><p>Way of working</p>
+        <a class="btn btn--secondary" href="#ways_to_work" data-ways-link>Ways to work <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+      <p class="picked" data-picked hidden><span><strong data-picked-name></strong></span><button type="button" data-picked-remove aria-label="Remove the way of working"><i class="ph ph-x" aria-hidden="true"></i></button></p>
+      <input type="hidden" name="way" value="" data-picked-input>
+      </div>
+    </div>
+    <div class="h1 ask__sent" data-sent aria-hidden="true" hidden></div>
+    <p class="h3 ask__done" data-done tabindex="-1" hidden><i class="ph ph-check" aria-hidden="true"></i> Thank you. We have your enquiry and will reply by email.</p>
+  </form>
+</section>
+
+</main>
+
+<footer id="footer" class="panel foot" data-reference-direction-id="canvasly-08-footer" data-layout-family="footer" data-theme="dark" >
+  <div class="closing">
+    <nav aria-label="Explore"><a data-nav href="#selected_work" aria-label="Work">Work</a>
+<a data-nav href="#services" aria-label="Services">Services</a>
+<a data-nav href="#interactive_lab" aria-label="Lab">Lab</a></nav>
+    <div><h2 class="display" tabindex="-1" data-reveal="rise">Bring us<span class="phone-lines"></span> the idea<br>you want to<br>see <em>made.</em></h2>
+      <a class="btn btn--primary" href="#enquiry" >Start a project <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+    </div>
+    <div><nav aria-label="Footer"><a data-nav href="#agency_statement" aria-label="About Equator">About Equator</a>
+<a data-nav href="#film_showcase" aria-label="Film">Film</a>
+<a data-nav href="#campaign_in_focus" aria-label="Campaign">Campaign</a>
+<a data-nav href="#process" aria-label="Process">Process</a>
+<a data-nav href="#ways_to_work" aria-label="Ways to work">Ways to work</a>
+<a data-nav href="#questions" aria-label="Questions">Questions</a></nav>
+      <p>All projects shown here are concept work. We made them to show how we think.</p>
+      <a class="btn btn--secondary" href="#hero" data-top>Back to the top <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+    </div>
+  </div>
+  <div class="foot__fit" data-name-stage><p class="foot__name" data-letters data-agency data-reveal-group>Equator</p><canvas class="scene" data-scene="name" aria-hidden="true"></canvas></div>
+  <div class="letter-tools"><button class="btn btn--secondary" data-release>Play with the letters</button><button class="btn btn--secondary" data-reset>Reset</button></div>
+  <div class="foot__end">
+    <p>© <span class="mono">2026</span> <span data-agency>Equator</span></p>
+    <p>Design, development, film and campaigns</p>
+  </div>
+</footer>
+
+</body>
+</html>

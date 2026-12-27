@@ -1,0 +1,5 @@
+.DS_Store
+/.taste/
+.env
+.env.*
+!.env.example
