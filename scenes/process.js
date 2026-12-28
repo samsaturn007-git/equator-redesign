@@ -35,17 +35,19 @@ export default async ({ wake }) => {
   let flat = { x: 0, y: 0, s: 1 };
   let shut = { x: 0, y: 0, s: 1 };
   const unhear = EQ.hear('p:process', wake);
+  const stage=document.querySelector('[data-carton]');
 
   return {
     resize(w, h) {
       camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(h / 2 / EYE));
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      flat = { x: 0, y: 0, s: Math.min(w * 0.86 / 372, h * 0.86 / 300) };
-      shut = { x: 0, y: -h * 0.03, s: Math.min(h * 0.76 / (CARTON.h * 1.12), w * 0.5 / 130) };
+      flat = { x: 0, y: 0, s: Math.min(w * 0.84 / 372, h * 0.86 / 300) };
+      shut = { x: 0, y: -h * 0.03, s: Math.min(h * 0.8 / (CARTON.h * 1.12), w * 0.57 / 130) };
     },
     update() {
       const p = EQ.p.process;
+      stage.style.setProperty('--folded', smooth(.34,.8,p).toFixed(3));
       const front = smooth(0, 0.3, p);                  // the sheet turns to the visitor
       const sides = smooth(0.35, 0.5, p);
       const back = smooth(0.42, 0.56, p);
@@ -64,14 +66,14 @@ export default async ({ wake }) => {
       // While flat, the middle of the net is 24.7mm right of the front panel. Folded, it is half a carton behind it.
       carton.position.set(lerp(-32, 0, folded), 0, lerp(0, -CARTON.d / 2, folded));
       body.rotation.set(
-        lerp(-1.02, 0.02, front) + 0.12 * folded,
-        lerp(0.42, 0.06, front) - 0.6 * folded + 0.3 * last,
-        lerp(-0.52, 0, front),
+        lerp(-.42, .025, front) + .38 * s(.31,.52) - .14*last,
+        lerp(0.42, 0.06, front) - .74 * s(.30,.52) + .27*last,
+        lerp(-0.2, 0, front)-.09*last,
       );
       const at = smooth(0.38, 0.64, p);
       body.position.set(lerp(flat.x, shut.x, at), lerp(flat.y, shut.y, at), 0);
       // It comes closer only once the lid is down, so the open flaps stay inside the panel.
-      const size = lerp(lerp(flat.s, shut.s, 0.45 * at), shut.s, smooth(0.62, 0.84, p));
+      const size = lerp(lerp(flat.s, shut.s, 0.12 * at), shut.s, smooth(0.62, 0.84, p));
       body.scale.setScalar(size);
       key.position.set(body.position.x - 420 + 190 * last, body.position.y + 620, 760);
       key.target.position.copy(body.position);

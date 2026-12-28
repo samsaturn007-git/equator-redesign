@@ -1,5 +1,5 @@
 /* Studio experiments: salt, type, water, light and balance. Each one also draws its own selector tile.
-   Stack is the only one in 3D. Its table and cartons are drawn by scenes/stack.js, and this file passes the hand on to it. */
+   Alloy runs separately. The Stack table and cartons are drawn by scenes/stack.js, and this file passes the hand on to it. */
 (() => {
   'use strict';
 
@@ -635,34 +635,24 @@
   };
   const panel = $('#lab_stage');
   const compact = matchMedia('(max-width:767px)');
-  let startAt = 0;
   const positionStage = () => {
     if (compact.matches) tiles.find(b => b.dataset.exp === kind).after(panel);
     else lab.append(panel);
   };
-  const page = step => {
-    const count = compact.matches ? 5 : innerWidth < 1200 ? 2 : 3;
-    const max = tiles.length - count;
-    startAt = step ? (startAt + step + max + 1) % (max + 1) : Math.min(max,startAt);
-    tiles.forEach((b,i) => {
-      b.parentElement.hidden = i < startAt || i >= startAt + count;
-    });
-    if (step) paintTiles();
-  };
-  $('[data-lab-prev]').onclick = () => page(-1);
-  $('[data-lab-next]').onclick = () => page(1);
-  compact.addEventListener('change', () => { positionStage(); page(0); });
-  page(0);
+  compact.addEventListener('change', positionStage);
+  panel.addEventListener('keydown', e => {
+    if(e.key==='Escape' && !document.fullscreenElement) $('[data-lab-close]').click();
+  });
   $('[data-lab-close]').onclick = () => {
     setPaused(true);
     engine?.leave?.();
     panel.hidden = true;
     EQ.lab.kind = '';
     EQ.say('lab');
-    startAt = tiles.findIndex(b => b.dataset.exp === kind);
-    page(0);
+    // Return focus to the experiment that opened the stage.
+    const origin = tiles.find(b => b.dataset.exp === kind);
     tiles.forEach(b => { b.setAttribute('aria-expanded','false'); b.setAttribute('aria-pressed','false'); });
-    tiles.find(b => b.dataset.exp === kind).focus();
+    origin.focus();
     paintTiles();
   };
   let opening;
@@ -690,7 +680,7 @@
     opening?.cancel();
     if (!reduced.matches) opening = frame.animate({opacity:[.45,1],transform:['translateY(8px)','none']},{duration:200,easing:'ease-out'});
     stage.focus({preventScroll:true});
-    panel.scrollIntoView({block:'start', behavior:reduced.matches ? 'instant' : 'smooth'});
+    panel.scrollIntoView({block:compact.matches ? 'start' : 'nearest', behavior:reduced.matches ? 'instant' : 'smooth'});
   };
   tiles.forEach((b) => b.addEventListener('click', () => choose(b.dataset.exp)));
   EQ.hear?.('stack', () => { if (kind === 'stack' && engine) say(); });
@@ -816,7 +806,6 @@
     new ResizeObserver(([entry]) => {
       if (entry.contentRect.width === tileWidth) return;
       tileWidth = entry.contentRect.width;
-      page(0);
       paintTiles();
     }).observe($('.tiles'));
     new ResizeObserver(() => {

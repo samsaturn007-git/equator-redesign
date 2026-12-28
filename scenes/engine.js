@@ -34,7 +34,7 @@ export async function picture(url, { data = false, mipmaps = !data, flip = true,
   return texture;
 }
 /* Page colours, read once from the design tokens. */
-const tokens = getComputedStyle(document.getElementById('hero'));
+const tokens = getComputedStyle(document.getElementById('film_showcase'));
 export const color = (name) => new THREE.Color(tokens.getPropertyValue(`--color-${name}`).trim());
 
 /* ---------- Handover from the still to the live scene ---------- */
@@ -176,7 +176,7 @@ function register(name, { load, when, limit = 1.6e6, far = 2.2, onLive }) {
     if (entry.visible) wake(name);
   }).observe(host);
   // Prepared a screen and a half ahead, and released when it is far away.
-  new IntersectionObserver((list) => { if (list.at(-1).isIntersecting) { entry.near = true; settle(entry); } }, { rootMargin: '150% 0px' }).observe(host);
+  new IntersectionObserver((list) => { if (list.at(-1).isIntersecting) { entry.near = true; settle(entry); } }, { rootMargin: name === 'film' ? '85% 0px' : '150% 0px' }).observe(host);
   new IntersectionObserver((list) => { if (!list.at(-1).isIntersecting && entry.near) { entry.near = false; settle(entry); } }, { rootMargin: `${far * 200}% 0px` }).observe(host);
   new ResizeObserver(() => { entry.w = 0; wake(name); }).observe(canvas);
 }
@@ -197,11 +197,10 @@ export function boot() {
   const moving = () => !EQ.reduced.matches;
   const media = (query) => { const list = matchMedia(query); list.addEventListener('change', review); return list; };
   const wide = media('(min-width: 1200px)');
-  const row = media('(min-width: 768px) and (min-height: 620px)');
   EQ.reduced.addEventListener('change', review);
   // A responsive source change also changes the depth calibration.
   for (const name of ['hero','film']) {
-    const image = document.querySelector('#' + (name === 'hero' ? 'hero' : 'film_showcase') + ' .lamp__lit img');
+    const image = document.querySelector('#' + (name === 'hero' ? 'agency_statement' : 'film_showcase') + ' .lamp__lit img');
     image.addEventListener('load', () => {
       const entry = scenes.get(name);
       if (!entry?.scene) return;
@@ -210,13 +209,22 @@ export function boot() {
     });
   }
 
+  register('orbit', { load: () => import('./orbit.js'), when: moving, limit: 2.4e6 });
+  register('alloy', { load: () => import('./alloy.js'), when: moving, limit: 1.8e6,
+    onLive: on => {
+      const view=document.querySelector('[data-alloy]');
+      view.tabIndex=on ? 0 : -1;
+      view.setAttribute('aria-label', on ? 'Alloy. Drag or use arrow keys to rotate. Home resets.' : 'Alloy, a folded chrome knot.');
+      document.querySelector('[data-alloy-reset]').hidden=!on;
+    }
+  });
   register('hero', { load: () => import('./relief.js').then((m) => ({ default: m.hero })), when: moving, limit: 3.4e6 });
-  register('pair', { load: () => import('./pair.js'), when: moving });
-  register('work', { load: () => import('./work.js'), when: () => moving() && row.matches, limit: 2.6e6 });
+  register('pair', { load: () => import('./pair.js'), when: moving, onLive: on=>document.querySelector('.match-control').hidden=!on });
   register('services', { load: () => import('./board.js'), when: () => moving() && wide.matches, limit: 2.2e6, onLive: (on) => { document.querySelector('.services__body').classList.toggle('has-board', on); } });
   register('film', { load: () => import('./relief.js').then((m) => ({ default: m.film })), when: moving, limit: 3.4e6 });
-  register('process', { load: () => import('./process.js'), when: moving, limit: 2.4e6 });
+  register('process', { load: () => import('./process.js'), when: moving, limit: 2.4e6, onLive:on=>document.querySelector('.fold-control').hidden=!on });
   register('stack', { load: () => import('./stack.js'), when: () => moving() && EQ.lab?.kind === 'stack', limit: 2.2e6 });
+  register('question', { load: () => import('./question.js'), when: moving, limit: 8e5 });
   register('name', { load: () => import('./name.js'), when: moving, limit: 2.4e6 });
   EQ.hear('lab', () => {
     const entry = scenes.get('stack');

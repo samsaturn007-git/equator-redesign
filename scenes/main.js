@@ -1,4 +1,4 @@
-/* Starts the 3D scenes once the headline and the lit still are on screen. If anything here fails, the page keeps its stills. */
+/* Let the signature and its still paint before requesting the renderer. */
 const EQ = window.EQ;
 
 const quiet = () => new Promise((resolve) => {
@@ -7,9 +7,22 @@ const quiet = () => new Promise((resolve) => {
 });
 
 if (EQ) {
-  quiet()
-    .then(() => document.fonts.ready)
-    .then(() => import('./engine.js'))
-    .then(({ boot }) => boot())
-    .catch((error) => { EQ.scenes = 'off'; EQ.say('scenes'); console.info('3D scenes are off:', error.message); });
+  let started = false;
+  const start = async () => {
+    if (started || EQ.reduced.matches) return;
+    started = true;
+    EQ.reduced.removeEventListener('change', start);
+    try {
+      await quiet();
+      await document.fonts.ready;
+      const { boot } = await import('./engine.js');
+      boot();
+    } catch (error) {
+      EQ.scenes = 'off';
+      EQ.say('scenes');
+      console.info('3D scenes are off:', error.message);
+    }
+  };
+  EQ.reduced.addEventListener('change', start);
+  start();
 }

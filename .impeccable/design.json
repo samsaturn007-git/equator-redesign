@@ -1,0 +1,597 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-28T09:23:13.864Z",
+  "title": "Equator design system",
+  "extensions": {
+    "colorMeta": {
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Canvas",
+        "canonical": "#F8F8F6",
+        "tonalRamp": [
+          "#10110F",
+          "#1E1F1D",
+          "#3E403C",
+          "#51524E",
+          "#70716E",
+          "#BBBCB7",
+          "#EBEBE9",
+          "#F8F8F6"
+        ]
+      },
+      "sweep": {
+        "role": "neutral",
+        "displayName": "Sweep",
+        "canonical": "#EBEBE9",
+        "tonalRamp": [
+          "#10110F",
+          "#1E1F1D",
+          "#3E403C",
+          "#51524E",
+          "#70716E",
+          "#BBBCB7",
+          "#EBEBE9",
+          "#F8F8F6"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#10110F",
+          "#1E1F1D",
+          "#3E403C",
+          "#51524E",
+          "#70716E",
+          "#BBBCB7",
+          "#EBEBE9",
+          "#F8F8F6"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#10110F",
+        "tonalRamp": [
+          "#10110F",
+          "#1E1F1D",
+          "#3E403C",
+          "#51524E",
+          "#70716E",
+          "#BBBCB7",
+          "#EBEBE9",
+          "#F8F8F6"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#51524E",
+        "tonalRamp": [
+          "#10110F",
+          "#1E1F1D",
+          "#3E403C",
+          "#51524E",
+          "#70716E",
+          "#BBBCB7",
+          "#EBEBE9",
+          "#F8F8F6"
+        ]
+      },
+      "divider": {
+        "role": "neutral",
+        "displayName": "Divider",
+        "canonical": "#CDCFCA",
+        "tonalRamp": [
+          "#10110F",
+          "#1E1F1D",
+          "#3E403C",
+          "#51524E",
+          "#70716E",
+          "#BBBCB7",
+          "#EBEBE9",
+          "#F8F8F6"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Accent",
+        "canonical": "#FF4A1F",
+        "tonalRamp": [
+          "#2D0F08",
+          "#64210F",
+          "#A92400",
+          "#B32609",
+          "#EF4015",
+          "#FF4A1F",
+          "#F87A5E",
+          "#FFEDE9"
+        ]
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "Accent Hover",
+        "canonical": "#EF4015",
+        "tonalRamp": [
+          "#2D0F08",
+          "#64210F",
+          "#A92400",
+          "#B32609",
+          "#EF4015",
+          "#FF4A1F",
+          "#F87A5E",
+          "#FFEDE9"
+        ]
+      },
+      "on-accent": {
+        "role": "neutral",
+        "displayName": "On Accent",
+        "canonical": "#000000",
+        "tonalRamp": [
+          "#10110F",
+          "#1E1F1D",
+          "#3E403C",
+          "#51524E",
+          "#70716E",
+          "#BBBCB7",
+          "#EBEBE9",
+          "#F8F8F6"
+        ]
+      },
+      "accent-text": {
+        "role": "primary",
+        "displayName": "Accent Text",
+        "canonical": "#B32609",
+        "tonalRamp": [
+          "#2D0F08",
+          "#64210F",
+          "#A92400",
+          "#B32609",
+          "#EF4015",
+          "#FF4A1F",
+          "#F87A5E",
+          "#FFEDE9"
+        ]
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "Focus",
+        "canonical": "#A92400",
+        "tonalRamp": [
+          "#2D0F08",
+          "#64210F",
+          "#A92400",
+          "#B32609",
+          "#EF4015",
+          "#FF4A1F",
+          "#F87A5E",
+          "#FFEDE9"
+        ]
+      },
+      "brief": {
+        "role": "primary",
+        "displayName": "Brief",
+        "canonical": "#FF5228",
+        "tonalRamp": [
+          "#2D0F08",
+          "#64210F",
+          "#A92400",
+          "#B32609",
+          "#EF4015",
+          "#FF4A1F",
+          "#F87A5E",
+          "#FFEDE9"
+        ]
+      },
+      "brief-rule": {
+        "role": "primary",
+        "displayName": "Brief Rule",
+        "canonical": "#521605",
+        "tonalRamp": [
+          "#2D0F08",
+          "#64210F",
+          "#A92400",
+          "#B32609",
+          "#EF4015",
+          "#FF4A1F",
+          "#F87A5E",
+          "#FFEDE9"
+        ]
+      },
+      "control-border": {
+        "role": "neutral",
+        "displayName": "Control Border",
+        "canonical": "#70716E",
+        "tonalRamp": [
+          "#10110F",
+          "#1E1F1D",
+          "#3E403C",
+          "#51524E",
+          "#70716E",
+          "#BBBCB7",
+          "#EBEBE9",
+          "#F8F8F6"
+        ]
+      },
+      "dark-control-border": {
+        "role": "neutral",
+        "displayName": "Dark Control Border",
+        "canonical": "#8A8580",
+        "tonalRamp": [
+          "#10110F",
+          "#1E1F1D",
+          "#3E403C",
+          "#51524E",
+          "#70716E",
+          "#BBBCB7",
+          "#EBEBE9",
+          "#F8F8F6"
+        ]
+      },
+      "process": {
+        "role": "neutral",
+        "displayName": "Process",
+        "canonical": "#EFEEEB",
+        "tonalRamp": [
+          "#10110F",
+          "#1E1F1D",
+          "#3E403C",
+          "#51524E",
+          "#70716E",
+          "#BBBCB7",
+          "#EBEBE9",
+          "#F8F8F6"
+        ]
+      },
+      "process-stage": {
+        "role": "neutral",
+        "displayName": "Process Stage",
+        "canonical": "#E6A699",
+        "tonalRamp": [
+          "#10110F",
+          "#1E1F1D",
+          "#3E403C",
+          "#51524E",
+          "#70716E",
+          "#BBBCB7",
+          "#EBEBE9",
+          "#F8F8F6"
+        ]
+      },
+      "film-ground": {
+        "role": "neutral",
+        "displayName": "Film Ground",
+        "canonical": "#0D141D",
+        "tonalRamp": [
+          "#10110F",
+          "#1E1F1D",
+          "#3E403C",
+          "#51524E",
+          "#70716E",
+          "#BBBCB7",
+          "#EBEBE9",
+          "#F8F8F6"
+        ]
+      },
+      "film-caption": {
+        "role": "neutral",
+        "displayName": "Film Caption",
+        "canonical": "#D1D7E0",
+        "tonalRamp": [
+          "#10110F",
+          "#1E1F1D",
+          "#3E403C",
+          "#51524E",
+          "#70716E",
+          "#BBBCB7",
+          "#EBEBE9",
+          "#F8F8F6"
+        ]
+      },
+      "forest": {
+        "role": "neutral",
+        "displayName": "Forest",
+        "canonical": "#172512",
+        "tonalRamp": [
+          "#10110F",
+          "#1E1F1D",
+          "#3E403C",
+          "#51524E",
+          "#70716E",
+          "#BBBCB7",
+          "#EBEBE9",
+          "#F8F8F6"
+        ]
+      },
+      "dark-studio": {
+        "role": "neutral",
+        "displayName": "Dark Studio",
+        "canonical": "#060705",
+        "tonalRamp": [
+          "#10110F",
+          "#1E1F1D",
+          "#3E403C",
+          "#51524E",
+          "#70716E",
+          "#BBBCB7",
+          "#EBEBE9",
+          "#F8F8F6"
+        ]
+      },
+      "night-surface-alt": {
+        "role": "neutral",
+        "displayName": "Night Surface Alt",
+        "canonical": "#292A27",
+        "tonalRamp": [
+          "#10110F",
+          "#1E1F1D",
+          "#3E403C",
+          "#51524E",
+          "#70716E",
+          "#BBBCB7",
+          "#EBEBE9",
+          "#F8F8F6"
+        ]
+      },
+      "night-surface": {
+        "role": "neutral",
+        "displayName": "Night Surface",
+        "canonical": "#1E1F1D",
+        "tonalRamp": [
+          "#10110F",
+          "#1E1F1D",
+          "#3E403C",
+          "#51524E",
+          "#70716E",
+          "#BBBCB7",
+          "#EBEBE9",
+          "#F8F8F6"
+        ]
+      },
+      "night-muted": {
+        "role": "neutral",
+        "displayName": "Night Muted",
+        "canonical": "#BBBCB7",
+        "tonalRamp": [
+          "#10110F",
+          "#1E1F1D",
+          "#3E403C",
+          "#51524E",
+          "#70716E",
+          "#BBBCB7",
+          "#EBEBE9",
+          "#F8F8F6"
+        ]
+      },
+      "night-divider": {
+        "role": "neutral",
+        "displayName": "Night Divider",
+        "canonical": "#3E403C",
+        "tonalRamp": [
+          "#10110F",
+          "#1E1F1D",
+          "#3E403C",
+          "#51524E",
+          "#70716E",
+          "#BBBCB7",
+          "#EBEBE9",
+          "#F8F8F6"
+        ]
+      },
+      "night-accent-text": {
+        "role": "primary",
+        "displayName": "Night Accent Text",
+        "canonical": "#F87A5E",
+        "tonalRamp": [
+          "#2D0F08",
+          "#64210F",
+          "#A92400",
+          "#B32609",
+          "#EF4015",
+          "#FF4A1F",
+          "#F87A5E",
+          "#FFEDE9"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "feature": {
+        "displayName": "Feature",
+        "purpose": "Work, campaign and lab titles"
+      },
+      "film": {
+        "displayName": "Film",
+        "purpose": "Night Ferry title, italic only"
+      },
+      "metadata": {
+        "displayName": "Metadata",
+        "purpose": "Route and time labels"
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Project details and control labels"
+      },
+      "compact": {
+        "displayName": "Compact",
+        "purpose": "Time display and short-screen controls"
+      },
+      "closing": {
+        "displayName": "Closing",
+        "purpose": "Interactive footer lettering"
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Questions and display text"
+      },
+      "h1": {
+        "displayName": "H1",
+        "purpose": "Section titles"
+      },
+      "h2": {
+        "displayName": "H2",
+        "purpose": "Project titles and large controls"
+      },
+      "h3": {
+        "displayName": "H3",
+        "purpose": "Supporting headlines"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions"
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Action text"
+      }
+    },
+    "motion": [
+      {
+        "name": "controls",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "CSS transitions"
+      },
+      {
+        "name": "arrival",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "One-time entrance and media reveals"
+      },
+      {
+        "name": "masthead",
+        "value": "840ms",
+        "purpose": "Opening clip reveal"
+      },
+      {
+        "name": "orbit",
+        "value": "1150ms",
+        "purpose": "Opening move into place"
+      },
+      {
+        "name": "light",
+        "value": "3600ms",
+        "purpose": "One movement of the fins"
+      },
+      {
+        "name": "cover",
+        "value": "900ms",
+        "purpose": "Uncover a work image"
+      },
+      {
+        "name": "alloy",
+        "value": "3000ms",
+        "purpose": "One opening rotation of the chrome casting"
+      },
+      {
+        "name": "fold",
+        "value": "680ms",
+        "purpose": "Move to a chosen fold stage"
+      },
+      {
+        "name": "format",
+        "value": "60ms",
+        "purpose": "Interval between campaign updates"
+      },
+      {
+        "name": "feedback",
+        "value": "200ms",
+        "purpose": "Respond to a change of selection"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "desktop",
+        "value": "1200px"
+      },
+      {
+        "name": "tablet",
+        "value": "768px"
+      },
+      {
+        "name": "short landscape height",
+        "value": "559px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Link to an action or project.",
+      "html": "<button class=\"ds-control\">Start a project<svg width=\"18\" height=\"18\" viewBox=\"0 0 20 20\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><path d=\"M4 16 16 4M5 4H16V15\"/></svg></button>",
+      "css": ".ds-control{display:inline-flex;align-items:center;justify-content:center;gap:.6em;font:600 15px/1.1 \"Instrument Sans\",sans-serif;letter-spacing:-.01em;min-height:48px;border:0;border-radius:999px;padding:8px 24px;cursor:pointer;transition:background-color .18s,transform .15s}.ds-control{color:#000;background:#FF4A1F}.ds-control:hover{background:#EF4015}.ds-control:hover svg{transform:translate(2px,-2px)} .ds-control:focus-visible{outline:2px solid #A92400;outline-offset:3px}.ds-control:active{transform:scale(.98)}"
+    },
+    {
+      "name": "Secondary action",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Link to an action or project.",
+      "html": "<button class=\"ds-control\">See Night Ferry<svg width=\"18\" height=\"18\" viewBox=\"0 0 20 20\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><path d=\"M4 16 16 4M5 4H16V15\"/></svg></button>",
+      "css": ".ds-control{display:inline-flex;align-items:center;justify-content:center;gap:.6em;font:600 15px/1.1 \"Instrument Sans\",sans-serif;letter-spacing:-.01em;min-height:48px;border:0;border-radius:999px;padding:8px 24px;cursor:pointer;transition:background-color .18s,transform .15s}.ds-control{color:#F8F8F6;background:#10110F}.ds-control:hover{background:#10110F}.ds-control:hover svg{transform:translate(2px,-2px)} .ds-control:focus-visible{outline:2px solid #A92400;outline-offset:3px}.ds-control:active{transform:scale(.98)}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "A visible current section and short text links.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-control\" href=\"#selected_work\" aria-current=\"location\">Work</a><a class=\"ds-control\" href=\"#interactive_lab\">Lab</a><a class=\"ds-control\" href=\"#agency_statement\">Studio</a><a class=\"ds-control\" href=\"#services\">Services</a></nav>",
+      "css": ".ds-nav{display:flex;flex-wrap:wrap;gap:24px;background:#EBEBE9;padding:16px}.ds-control{display:grid;place-items:center;text-decoration:none;color:#10110F;min-height:44px;font:550 16px \"Instrument Sans\",sans-serif}.ds-control[aria-current],.ds-control:hover{text-decoration:underline;text-underline-offset:7px} .ds-control:focus-visible{outline:2px solid #A92400;outline-offset:3px}.ds-control:active{transform:scale(.98)}"
+    },
+    {
+      "name": "Walk filter",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Use the selected variant for the current filter.",
+      "html": "<button class=\"ds-control\" aria-pressed=\"true\">All</button> <button class=\"ds-control\" aria-pressed=\"false\">Short</button>",
+      "css": ".ds-control{display:inline-flex;align-items:center;justify-content:center;gap:.6em;font:600 15px/1.1 \"Instrument Sans\",sans-serif;letter-spacing:-.01em;min-height:48px;border:0;border-radius:999px;padding:8px 24px;cursor:pointer;transition:background-color .18s,transform .15s}.ds-control{min-height:44px;padding:0 12px;background:#EBEBE9;color:#10110F}.ds-control:hover,.ds-control[aria-pressed=true]{background:#FF4A1F;color:black} .ds-control:focus-visible{outline:2px solid #A92400;outline-offset:3px}.ds-control:active{transform:scale(.98)}"
+    },
+    {
+      "name": "Brief field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Keep the label visible while editing.",
+      "html": "<label class=\"ds-label\">About the project<textarea class=\"ds-control\" rows=\"3\"></textarea></label>",
+      "css": ".ds-label{display:block;padding:24px;color:#10110F;background:#FF5228;font:600 15px \"Instrument Sans\",sans-serif}.ds-control{font:400 18px \"Instrument Sans\",sans-serif;display:block;width:100%;box-sizing:border-box;min-height:48px;background:transparent;border:1px solid #85260F;color:#10110F;border-radius:5px;margin-top:8px;padding:16px;resize:vertical}.ds-control:hover{border-color:#10110F}.ds-control:focus{box-shadow:0 2px #10110f}.ds-label .ds-control:focus-visible{outline:2px solid #10110F} .ds-control:focus-visible{outline:2px solid #A92400;outline-offset:3px}.ds-control:active{transform:scale(.98)}"
+    },
+    {
+      "name": "Project caption",
+      "kind": "custom",
+      "refersTo": "project",
+      "description": "Place the name, discipline and navigation arrow directly under each cover.",
+      "html": "<a class=\"ds-control\" href=\"#saltpan_study\">Saltpan<svg width=\"18\" height=\"18\" viewBox=\"0 0 20 20\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><path d=\"M4 16 16 4M5 4H16V15\"/></svg><span class=\"ds-discipline\">Identity &amp; packaging</span></a>",
+      "css": ".ds-control{padding:18px 0;display:grid;grid-template-columns:1fr auto;align-items:center;color:#10110F;text-decoration:none;font:550 28px/1.15 \"Instrument Sans\",sans-serif;letter-spacing:-.03em}.ds-discipline{grid-row:2;font:400 16px/1.45 \"Instrument Sans\",sans-serif;letter-spacing:0;color:#51524E;margin-top:4px}.ds-control:hover svg{transform:translate(3px,-3px)} .ds-control:focus-visible{outline:2px solid #A92400;outline-offset:3px}.ds-control:active{transform:scale(.98)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Studio lighting test",
+    "overview": "A black wordmark and one sculpted orange loop share a pale photographic sweep. Move the pointer and light travels across the ribs. Further down, visitors can light a model, inspect a route or see how the model became a film frame.\n\nGive clients a clear route to a project brief and creative peers a direct route to the lab. Both audiences should be able to judge the work from the first four covers. Keep the names and disciplines visible while the work moves.",
+    "keyCharacteristics": [
+      "Custom lettering and a slotted globe",
+      "A loop and question mark built from the same vermilion fins",
+      "Full-width film, campaign proofs and hands-on experiments",
+      "Plain language and visible concept labels"
+    ],
+    "rules": [
+      {
+        "name": "The accent rule",
+        "body": "Reserve the strongest orange for the sculpture, active controls and the final brief. Use dark red for small accent text on light backgrounds and coral for small accent text on dark ones.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do identify concept work at the point where people encounter it.",
+      "Do keep project names and controls outside the moving artwork.",
+      "Do verify the signature at rest, during motion and with WebGL disabled."
+    ],
+    "donts": [
+      "Don't add client credits, sales results or contact details without evidence.",
+      "Don't require dragging, hovering or scrolling through a sequence to reach a project.",
+      "Don't show a delivery confirmation until the receiving service accepts the brief."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "a4597e9306991b34a09f629286a61b0f84a85711ecc5d5da0451fcd58e9fe2c9"
+  }
+}

@@ -3,7 +3,7 @@
 
   /* ---------- Settings: the two things to change before launch ---------- */
   const SITE = {
-    // Working name. Changing it here updates every place the name appears on the page.
+    // Working name for live text. Also update the HTML, metadata and vector wordmark when renaming.
     name: 'Equator',
     // URL that receives enquiries as a POST request. While this is empty, nothing is sent.
     enquiryEndpoint: '',
@@ -28,14 +28,13 @@
     hover: matchMedia('(hover: hover) and (pointer: fine)'),
     p: { hero: 0, statement: 0, film: 1, process: 0 },   // scroll progress of each scene, 0 to 1
     lamp: {},                                            // where each light is, in panel pixels
-    work: { x: 0, focus: 0 },
     service: { name: 'design', picture: 0, way: 1 },
     hear: (name, fn) => { (ears[name] ??= new Set()).add(fn); return () => ears[name].delete(fn); },
     say: (name, value) => { ears[name]?.forEach((fn) => fn(value)); },
   };
 
   /* ---------- Controls that only work with this script start off inactive ---------- */
-  $$('button[disabled]').forEach((button) => { button.disabled = false; });
+  $$('button[disabled]:not([data-send])').forEach((button) => { button.disabled = false; });
   $$('[data-lamp], [data-stage]').forEach((surface) => { surface.tabIndex = 0; });
 
   /* ---------- Name ---------- */
@@ -64,7 +63,6 @@
   /* ---------- Links: native scrolling, then focus on the section heading ---------- */
   const menu = $('[data-menu]');
   root.classList.add('js');
-  const hero = $('#hero');
   const fresh = EQ.fresh = !scrollY && (!location.hash || location.hash === '#hero') &&
     !['reload','back_forward'].includes(performance.getEntriesByType('navigation')[0]?.type);
   const feedback = new Map();
@@ -79,14 +77,38 @@
     feedback.forEach(a => a.cancel());
     feedback.clear();
   });
+  // Keep shared study URLs, Back and Escape in sync with the native dialogs.
+  const studies = $$('[data-study-dialog]');
+  const syncStudy = () => {
+    const target = studies.find(d => '#' + d.id === location.hash);
+    for (const dialog of studies) {
+      if (dialog.open && dialog !== target) dialog.close();
+    }
+    if (!target || target.open) return;
+    if (!history.state?.openedStudy) {
+      $('#selected_work').scrollIntoView({behavior:'instant'});
+      $('a[data-study][href="#' + target.id + '"]').focus({preventScroll:true});
+    }
+    target.showModal();
+    target.scrollTop = 0;
+    enter(target);
+  };
+  for (const study of studies) {
+    study.addEventListener('close', () => {
+      if (location.hash !== '#' + study.id || study.open) return;
+      if (history.state?.openedStudy) history.back();
+      else history.replaceState(null, '', '#selected_work');
+    });
+  }
+  addEventListener('hashchange', syncStudy);
+  syncStudy();
   const navigate = a => {
-    const target = $(a.hash);
+    const target = document.getElementById(a.hash.slice(1));
     if (!target) return;
     if (menu.open) menu.close();
     if (a.hasAttribute('data-study')) {
-      target.showModal();
-      target.scrollTop = 0;
-      enter(target);
+      if (location.hash !== a.hash) history.pushState({openedStudy:true}, '', a.hash);
+      syncStudy();
       return;
     }
     if (location.hash !== a.hash) history.pushState(null, '', a.hash);
@@ -100,9 +122,29 @@
     e.preventDefault();
     navigate(a);
   });
-  $('[data-menu-open]').addEventListener('click', () => {
+  const jump = $('[data-jump]');
+  if (/Mac|iPhone|iPad/.test(navigator.platform)) $('kbd',jump).textContent = '⌘ K';
+  const openMenu = () => {
     menu.showModal();
-    enter($('nav',menu),220);
+    $$('.menu-primary a', menu).forEach((link,i) => enter(link,360,i*48,18));
+    enter($('.menu-secondary',menu),300,100,12);
+  };
+  $('[data-menu-open]').addEventListener('click',openMenu);
+  jump.addEventListener('click',openMenu);
+  addEventListener('keydown', event => {
+    if (event.key.toLowerCase() !== 'k' || !(event.metaKey || event.ctrlKey) || event.shiftKey || event.altKey) return;
+    if (event.target.closest('input,textarea,[contenteditable]') || $('dialog[open]') || document.fullscreenElement) return;
+    event.preventDefault();
+    openMenu();
+    $('.menu-primary a',menu).focus();
+  });
+  menu.addEventListener('keydown', event => {
+    const step = {ArrowDown:1, ArrowUp:-1}[event.key];
+    if (!step) return;
+    event.preventDefault();
+    const links = $$('nav a, a.btn',menu);
+    const next = links.indexOf(document.activeElement) + step;
+    links[(next+links.length)%links.length].focus();
   });
   const closeMenu = () => {
     const nav = $('nav',menu);
@@ -120,62 +162,47 @@
     if (dialog === menu) closeMenu(); else dialog.close();
   }));
   const bar = $('[data-bar]');
-  const floating = $('[data-floating]');
   const links = $$('[data-nav]');
   const sections = $$('main section,footer');
   let current;
-  function orient() {
-    const section = sections.find(s => s.getBoundingClientRect().bottom > innerHeight * .36) || sections.at(-1);
-    const frame = section.closest('.panel');
-    const end = hero.getBoundingClientRect().bottom;
-    const theme = frame || end > 0 ? 'dark' : 'light';
-    if (bar.dataset.theme !== theme) bar.dataset.theme = theme;
-    if (current !== section) {
+  let previousY = scrollY;
+  const orient = () => {
+    const section = sections.find(s => s.getBoundingClientRect().bottom > innerHeight * .32) || sections.at(-1);
+    if (section !== current) {
       current = section;
       links.forEach(a => {
         if (a.hash === '#' + section.id) a.setAttribute('aria-current','location');
         else a.removeAttribute('aria-current');
       });
     }
-    // Leave the lower edge clear where a study, another action or form takes over.
-    // A short window scrolls the two actions together below the fan.
-    const anchored = end > innerHeight || scrollY < 2;
-    floating.classList.toggle('anchored', anchored);
-    floating.hidden = !anchored && end < innerHeight - 60 && (section.id !== 'agency_statement' ||
-      $('.comparison').getBoundingClientRect().top < innerHeight);
-    $('.dock').hidden = ['services','interactive_lab','film_showcase','campaign_in_focus','ways_to_work','enquiry'].includes(section.id);
-    const menuButton = $('[data-menu-open]');
-    // A small screen has no reserved side gutter. Tuck Menu away while a target passes under it.
-    const box = menuButton.getBoundingClientRect();
-    const obstructs = (x, y) => {
-      const under = document.elementsFromPoint(x,y).find(el => !bar.contains(el));
-      return !!under?.closest('button, a, label, input, summary, h1, h2, h3, p, textarea, .stage, .choices, .steps, .field, .label');
-    };
-    menuButton.classList.toggle('tucked', end < box.bottom && (
-      obstructs(box.left + box.width/2, box.top + box.height/2) ||
-      obstructs(box.left + 12, box.top + 12) || obstructs(box.left + 12, box.bottom - 12)
-    ));
-  }
-  new ResizeObserver(() => {
-    const work = $('[data-work]');
-    floating.style.setProperty('--action-top', (hero.offsetTop + work.offsetTop) + 'px');
-    orient();
-  }).observe(hero);
+    bar.classList.toggle('scrolled', scrollY > 30);
+    if (Math.abs(scrollY - previousY) > 6 || scrollY < 30) {
+      bar.classList.toggle('away', scrollY > 110 && scrollY > previousY);
+      previousY = scrollY;
+    }
+  };
   addEventListener('scroll',orient,{passive:true});
   addEventListener('resize',orient);
   orient();
 
-  const promptTheme = () => { $('.prompt').dataset.theme = compact.matches ? 'light' : 'dark'; };
-  compact.addEventListener('change',promptTheme);
-  promptTheme();
+  const covers = $('.projects');
+  const layouts = $$('[data-layout]');
+  layouts.forEach(button => button.addEventListener('click', () => {
+    if (button.getAttribute('aria-pressed') === 'true') return;
+    layouts.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    covers.classList.toggle('index-view', button.dataset.layout === 'index');
+    enter(covers, 320, 0, 16);
+  }));
 
-  const fan = $('.fan');
-  const pageFan = step => {
-    fan.dataset.page = (Number(fan.dataset.page) + step + 3) % 3;
-    $$('.print',fan).filter(p => p.offsetWidth).forEach(p => enter(p));
-  };
-  $('[data-fan-prev]').onclick = () => pageFan(-1);
-  $('[data-fan-next]').onclick = () => pageFan(1);
+  for (const cover of $$('.project__cover:has(.detail)')) {
+    cover.addEventListener('pointermove', e => {
+      if (!EQ.hover.matches || reduced.matches) return;
+      const box=cover.getBoundingClientRect();
+      cover.style.setProperty('--px', (e.clientX-box.left)+'px');
+      cover.style.setProperty('--py', (e.clientY-box.top)+'px');
+    }, {passive:true});
+  }
+
   const inspect = $('.inspect');
   const table = $('.studio .lamp');
   $('[data-inspect]').onclick = () => {
@@ -193,7 +220,7 @@
       rest: 'saltpan',
     },
     film: {
-      picture: () => (compact.matches || innerWidth >= 1200
+      picture: () => (compact.matches
         ? { ratio: 1500 / 2000, spots: { lantern: [81, 67] } }
         : { ratio: 2528 / 1600, spots: { lantern: [67, 65] } }),
       rest: 'lantern',
@@ -299,7 +326,6 @@
     buttons.forEach((b) => b.addEventListener('click', () => {
       chosen = b.dataset.lampTo;
       press(chosen);
-      if (!lamp.clientWidth) fan.dataset.page = 0;
       lit.setAttribute('aria-live', 'polite');
       nameLit(chosen);
       glide(chosen,180);
@@ -311,7 +337,6 @@
       place({ x: lamp.clientWidth * .08, y: now.y - lamp.clientHeight * .08 });
       glide(chosen, duration);
     };
-    if (panel === hero && fresh) pass(800);
     if (name === 'film' && lamp.getBoundingClientRect().top >= innerHeight && !reduced.matches) {
       const approach = new IntersectionObserver(entries => {
         if (!entries.some(entry => entry.isIntersecting)) return;
@@ -366,61 +391,6 @@
     track.addEventListener('dragstart', (e) => e.preventDefault());
   }
   const centreOf = (track,item) => item.offsetLeft + item.offsetWidth / 2 - track.clientWidth / 2;
-
-  /* The ring turns independently of the title and project link. */
-  {
-    const ring = $('.ring');
-    const tiles = $$('button',ring);
-    const studies = $$('.studies li');
-    const active = $('.active-study');
-    const wheel = $('.wheel');
-    const opening = $('.opening');
-    const placeCaption = () => {
-      // Keep the link outside a narrow ring so it never covers a photograph.
-      const below = compact.matches || wheel.clientWidth < 760;
-      if (below && active.parentElement === opening) wheel.after(active);
-      if (!below && active.parentElement !== opening) opening.append(active);
-    };
-    placeCaption();
-    new ResizeObserver(placeCaption).observe(wheel);
-    let selected = -1;
-    let turn = 0;
-    const show = index => {
-      selected = (index + studies.length) % studies.length;
-      const offset = (-selected * 90 - turn) % 360;
-      turn += offset > 180 ? offset - 360 : offset < -180 ? offset + 360 : offset;
-      ring.style.setProperty('--turn', reduced.matches ? '0deg' : turn + 'deg');
-      tiles.forEach((b,i) => b.setAttribute('aria-pressed', String(Math.floor(i/3) === selected)));
-      const link = $('a',studies[selected]).cloneNode(true);
-      link.className = '';
-      active.replaceChildren($('p',studies[selected]).cloneNode(true), link);
-      enter(active);
-    };
-    let touch;
-    ring.addEventListener('pointerdown', e => {
-      if (e.pointerType !== 'mouse') touch = e.clientX;
-    });
-    ring.addEventListener('pointercancel', () => { touch = null; });
-    ring.addEventListener('pointerup', e => {
-      if (touch == null) return;
-      const dx = e.clientX - touch;
-      touch = null;
-      if (Math.abs(dx) < 36) return;
-      show((selected < 0 ? 0 : selected) + Math.sign(-dx));
-      const prevent = ev => ev.stopImmediatePropagation();
-      ring.addEventListener('click',prevent,{capture:true,once:true});
-      setTimeout(() => ring.removeEventListener('click',prevent,true),100);
-    });
-    tiles.forEach((b,i) => b.onclick = () => show(Math.floor(i/3)));
-    $('[data-work-next]').onclick = () => show(selected+1);
-    $('[data-work-prev]').onclick = () => show(selected<0 ? 3 : selected-1);
-    ring.addEventListener('keydown',e => {
-      if (!['ArrowLeft','ArrowRight'].includes(e.key)) return;
-      e.preventDefault();
-      show(Math.floor(tiles.indexOf(e.target)/3)+(e.key === 'ArrowLeft' ? -1 : 1));
-      tiles[selected*3].focus({preventScroll:true});
-    });
-  }
 
   /* ---------- Canopy trail guide ---------- */
   // Each walk is a path on a 100 by 100 map, so it follows the picture at every size.
@@ -499,6 +469,7 @@
       // The board turns forwards when moving down the list and backwards when moving up.
       EQ.service.way = Math.sign(names.indexOf(name) - names.indexOf(EQ.service.name));
       EQ.service.name = name;
+      $('.services__cta').firstChild.nodeValue = 'Start a ' + (name === 'campaigns' ? 'campaign' : name) + ' brief ';
       EQ.service.picture = shown[name] ?? 0;
       items.forEach((li) => {
         const on = li.dataset.service === name;
@@ -770,6 +741,7 @@
       chosen = id;
       const evening = EVENINGS[id];
       setSun(evening.sun);
+      $('[data-sunset]').textContent = evening.time;
       radios.forEach((r) => { r.checked = r.value === id; });
       days.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.day === id)));
       const steps = [
@@ -807,16 +779,62 @@
     const select = (index, scroll = true) => {
       active = (index + cards.length) % cards.length;
       cards.forEach((card,n) => $('.caption',card).setAttribute('aria-pressed',String(n === active)));
-      if (scroll) center(true);
+      if (scroll && !proof.open) center(true);
+    };
+    // Move the live artwork into the viewer. The day picker, shadow
+    // canvas and print details keep their state when the viewer closes.
+    const proof = $('[data-proof]', campaign);
+    const stage = $('[data-proof-stage]', proof);
+    const formats = cards.map(card => $('.format',card));
+    const restoreFormat = () => {
+      if (!stage.firstElementChild) return;
+      const previous = formats.indexOf(stage.firstElementChild);
+      const card = cards[previous];
+      card.prepend(formats[previous]);
+      card.style.removeProperty('--reserve');
+    };
+    const enlarge = i => {
+      // A key press inside a live artwork must keep focus in the open viewer.
+      if (stage.contains(document.activeElement)) $('[data-proof-next]',proof).focus({preventScroll:true});
+      restoreFormat();
+      select(i,false);
+      const art=formats[active];
+      const caption=$('.caption',cards[active]);
+      cards[active].style.setProperty('--reserve',art.offsetHeight+'px');
+      stage.append(art);
+      $('#proof-heading').textContent='Long Dusk / '+$('strong',caption).textContent;
+      $('[data-proof-status]').textContent=(active+1)+' of '+cards.length;
+      if (!proof.open) proof.showModal();
+      enter(art,260,0,10);
     };
     cards.forEach((card,i) => {
-      card.addEventListener('focusin', () => select(i));
-      card.addEventListener('click', () => select(i));
+      const caption=$('.caption',card);
+      caption.setAttribute('aria-haspopup','dialog');
+      caption.setAttribute('aria-label','Enlarge '+$('strong',caption).textContent);
+      caption.insertAdjacentHTML('beforeend',icon('corners-out'));
+      card.addEventListener('focusin', () => { if(!stage.firstElementChild) select(i); });
+      card.addEventListener('click', e => {
+        if (e.target.closest('[data-day]')) { select(i); return; }
+        enlarge(i);
+      });
+    });
+    $('[data-proof-prev]').onclick = () => enlarge(active-1);
+    $('[data-proof-next]').onclick = () => enlarge(active+1);
+    proof.addEventListener('keydown', event => {
+      if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+        event.preventDefault();
+        enlarge(active + (event.key==='ArrowLeft' ? -1 : 1));
+      }
+    });
+    proof.addEventListener('close', () => {
+      restoreFormat();
+      center(false);
+      $('.caption',cards[active]).focus({preventScroll:true});
     });
     $('[data-strip-prev]').onclick = () => select(active-1);
     $('[data-strip-next]').onclick = () => select(active+1);
     strip.addEventListener('scrollend', () => {
-      if (strip.scrollWidth <= strip.clientWidth) return;
+      if (proof.open || strip.scrollWidth <= strip.clientWidth) return;
       const deltas = cards.map(card => Math.abs(centreOf(strip,card) - strip.scrollLeft));
       select(deltas.indexOf(Math.min(...deltas)),false);
     });
@@ -833,28 +851,33 @@
   /* Process. A step stays selected until the next deliberate scroll. */
   {
     const buttons = $$('[data-steps] button');
-    const prints = $$('[data-print]');
     const notes = $$('.process__note');
-    const carton = $('[data-carton]');
+    const fold = $('[data-fold-range]');
     let selected = -1;
     const setStep = i => {
       if (selected === i) return;
       selected = i;
-      prints[i].append(carton);
       buttons.forEach((button,n) => {
         button.setAttribute('aria-pressed', String(n === i));
-        prints[n].classList.toggle('active', n === i);
-        prints[n].classList.toggle('neighbor', n === (i+1)%3);
         notes[n].classList.toggle('is-on', n === i);
-        $$('img',carton)[n].classList.toggle('is-on', n === i);
+        $$('[data-carton] img')[n].classList.toggle('is-on', n === i);
       });
     };
+    const amount = $('[data-fold-amount]');
+    fold.addEventListener('input', () => {
+      const value=Number(fold.value)/100;
+      setStep(value < .32 ? 0 : value < .78 ? 1 : 2);
+      EQ.say('scrubFold',value);
+    });
     EQ.hear('p:process', manual => {
+      const value = Math.round(EQ.p.process*100);
+      fold.value=String(value);
+      amount.value=value+'%';
       if (!manual) setStep(EQ.p.process < .32 ? 0 : EQ.p.process < .78 ? 1 : 2);
     });
     buttons.forEach((button,i) => button.onclick = () => {
       setStep(i);
-      EQ.say('chooseStep', [0,.51,1][i]);
+      EQ.say('chooseStep', [.24,.51,1][i]);
     });
     setStep(0);
   }
@@ -868,17 +891,24 @@
   }
   compact.addEventListener('change', positionChoice);
   positionChoice();
-  const setWay = (name) => {
+  const setWay = name => {
     $('[data-picked-input]', form).value = name;
     $('[data-picked-name]', form).textContent = name;
-    picked.hidden = !name; $('[data-ways-link]').hidden = !!name && !compact.matches;
+    picked.hidden = !name;
+    $('[data-ways-link]').hidden = !!name && !compact.matches;
+    for (const card of $$('[data-way]')) {
+      const selected = card.dataset.way === name;
+      const link = $('[data-way-pick]', card);
+      card.classList.toggle('is-picked',selected);
+      link.classList.toggle('btn--primary',selected);
+      link.classList.toggle('btn--secondary',!selected);
+      link.firstChild.nodeValue = selected ? 'Selected ' : 'Choose ';
+      link.setAttribute('aria-label',(selected ? 'Selected ' : 'Choose ')+card.dataset.way);
+    }
   };
   $('[data-picked-remove]', form).addEventListener('click', () => {
     setWay('');
-    $$('[data-way]').forEach(card => {
-      card.classList.remove('is-picked');
-      $('[data-way-pick]',card).classList.replace('btn--primary','btn--secondary');
-    });
+    EQ.say('briefChoice');
     form.elements.name.focus();
   });
   {
@@ -894,12 +924,8 @@
     cards.forEach((card) => card.addEventListener('click', (e) => {
       const button = e.target.closest('[data-way-pick]');
       if (!button) return;
-      cards.forEach((other) => {
-        const on = other === card;
-        other.classList.toggle('is-picked', on);
-        $$('.btn', other).forEach((b) => { b.classList.toggle('btn--primary', on); b.classList.toggle('btn--secondary', !on); });
-      });
       setWay(card.dataset.way);
+      EQ.say('briefChoice');
     }));
   }
   /* ---------- Enquiry ---------- */
@@ -908,10 +934,22 @@
     const status = $('[data-status]', form);
     const copy = $('[data-copy]', form);
     const done = $('[data-done]', form);
+    const local = !SITE.enquiryEndpoint;
+    $('[data-local-note]', form).hidden = !local;
+    copy.hidden = !local;
+    if (local) {
+      // A draft can be saved without supplying personal details.
+      form.elements.name.required = form.elements.email.required = false;
+      $('label[for="f-name"]').textContent = 'Name (optional)';
+      $('label[for="f-email"]').textContent = 'Email (optional)';
+    } else {
+      $('span', send).textContent = 'Send enquiry';
+      $('i',send).style.rotate='none';
+    }
     const value = (name) => form.elements[name].value.trim();
     const checks = [
-      { id: 'name', ok: () => value('name'), text: 'Enter your name.' },
-      { id: 'email', ok: () => value('email') && form.elements.email.validity.valid, text: 'Enter an email address we can reply to.' },
+      { id: 'name', ok: () => local || value('name'), text: 'Enter your name.' },
+      { id: 'email', ok: () => (local || value('email')) && form.elements.email.validity.valid, text: local ? 'Use an address like name@example.com or leave email blank.' : 'Enter an email address we can reply to.' },
       { id: 'about', ok: () => value('about'), text: 'Tell us a little about the project.' },
     ];
     const mark = ({ id, text }, ok) => {
@@ -931,6 +969,85 @@
       const check = checks.find((c) => c.id === e.target.name);
       if (check && !$(`#e-${check.id}`, form).hidden && check.ok()) mark(check, true);
     });
+    // Keep unsent drafts local to the tab. Storage can be disabled independently
+    // of JavaScript, so do not make availability a condition of using the form.
+    const tools = $('.draft-tools', form);
+    const clear = $('[data-clear]', form);
+    const undo = $('[data-undo]', form);
+    const notice = $('[data-draft]', form);
+    const key = 'equator.brief.v1';
+    const checkboxes = $$('input[name=services]', form);
+    const fields = ['name', 'email', 'about'];
+    let removed = null;
+    function snapshot() {
+      return {
+        fields: fields.map(id => form.elements[id].value),
+        services: checkboxes.filter(el => el.checked).map(el => el.value),
+        way: form.elements.way.value,
+      };
+    }
+    function applyDraft(draft) {
+      fields.forEach((id,i) => form.elements[id].value = draft?.fields[i] ?? '');
+      checkboxes.forEach(el => { el.checked = !!draft?.services.includes(el.value); });
+      setWay(draft?.way || '');
+      checks.forEach(item => mark(item,true));
+      status.textContent = '';
+    }
+    function remember(restoring=false) {
+      status.textContent = '';
+      if (!local) return;
+      const draft = snapshot();
+      const filled = draft.fields.some(Boolean) || draft.services.length || draft.way;
+      removed = null;
+      undo.hidden = true;
+      clear.hidden = false;
+      tools.hidden = !filled;
+      let hint = restoring ? 'Restored from this tab' : 'Saved in this tab';
+      try {
+        if (filled) sessionStorage.setItem(key, JSON.stringify(draft));
+        else sessionStorage.removeItem(key);
+      } catch {
+        hint = 'Storage unavailable. Download to keep.';
+        $('[data-local-note]',form).textContent = 'Drafts cannot be saved here. Copy or download before leaving.';
+      }
+      if (notice.textContent !== hint) notice.textContent = hint;
+    }
+    if (local) {
+      let draft;
+      try { draft = JSON.parse(sessionStorage.getItem(key)); } catch { /* unavailable or stale */ }
+      if (Array.isArray(draft?.fields) && draft.fields.length === fields.length &&
+          draft.fields.every(v => typeof v === 'string') && Array.isArray(draft.services) &&
+          (!draft.way || $$('[data-way]').some(card => card.dataset.way === draft.way))) {
+        applyDraft(draft);
+        remember(true);
+      }
+    }
+    form.addEventListener('input', () => remember());
+    EQ.hear('briefChoice', () => remember());
+    clear.addEventListener('click', () => {
+      const previous = snapshot();
+      applyDraft(null);
+      remember();
+      removed = previous;
+      tools.hidden = undo.hidden = false;
+      clear.hidden = true;
+      notice.textContent = 'Draft cleared';
+      undo.focus({preventScroll:true});
+    });
+    undo.addEventListener('click', () => {
+      if (!removed) return;
+      applyDraft(removed);
+      remember(true);
+      clear.focus({preventScroll:true});
+    });
+    $('.services__cta').addEventListener('click', () => {
+      const choice = checkboxes.find(el => el.value.toLowerCase() === EQ.service.name);
+      if (choice) choice.checked = true;
+      remember();
+    });
+    form.elements.email.addEventListener('blur', () => {
+      if (value('email')) mark(checks[1], checks[1].ok());
+    });
     const failed = (text) => {
       say(text, true);
       copy.hidden = false;
@@ -939,14 +1056,21 @@
       e.preventDefault();
       if (send.getAttribute('aria-disabled') === 'true') return;
       status.textContent = '';
-      copy.hidden = true;
+      copy.hidden = !local;
       const wrong = checks.filter((check) => { const ok = Boolean(check.ok()); mark(check, ok); return !ok; });
       if (wrong.length) {
         wrong.forEach(({ id }) => appear($(`#e-${id}`, form)));
         form.elements[wrong[0].id].focus();
         return;
       }
-      if (!SITE.enquiryEndpoint) { failed('Nothing was sent. Your enquiry is still here. You can copy it.'); return; }
+      if (local) {
+        const url = URL.createObjectURL(new Blob([brief()], {type:'text/plain;charset=utf-8'}));
+        const link = Object.assign(document.createElement('a'), {href:url, download:'Equator-project-brief.txt'});
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
+        say('Brief prepared for download. Nothing was sent.');
+        return;
+      }
       send.setAttribute('aria-disabled', 'true');
       $('span', send).textContent = 'Sending your enquiry';
       try {
@@ -958,6 +1082,9 @@
         setWay('');
         $('[data-fields]', form).hidden = true;
         $('[data-ask-words]', form).hidden = true;
+        $('.brief-services', form).hidden = true;
+        $('.engagement', form).hidden = true;
+        $('#enquiry-title', form).textContent = 'Brief sent';
         form.style.minHeight = `${Math.min(height, innerHeight * 0.6)}px`;
         // The chosen blocks close into one line above the thank-you message.
         const sent = $('[data-sent]', form);
@@ -972,16 +1099,26 @@
         $('span', send).textContent = 'Send enquiry';
       }
     });
-    copy.addEventListener('click', async () => {
+    send.disabled = false;
+    function brief() {
       const data = new FormData(form);
-      const text = [
-        'Project enquiry',
+      return [
+        'Equator project brief',
         data.get('way') && `Way of working: ${data.get('way')}`,
         data.getAll('services').length && `Services needed: ${data.getAll('services').join(', ')}`,
-        `Name: ${value('name')}`,
-        `Email: ${value('email')}`,
+        value('name') && `Name: ${value('name')}`,
+        value('email') && `Email: ${value('email')}`,
         `About the project: ${value('about')}`,
       ].filter(Boolean).join('\n');
+    }
+    copy.addEventListener('click', async () => {
+      const invalid = checks.find(item => !item.ok());
+      if (invalid && local) {
+        mark(invalid,false);
+        form.elements[invalid.id].focus();
+        return;
+      }
+      const text = brief();
       let ok = false;
       try { await navigator.clipboard.writeText(text); ok = true; } catch {
         const area = Object.assign(document.createElement('textarea'), { value: text });
@@ -992,7 +1129,7 @@
         area.remove();
         copy.focus({ preventScroll: true });
       }
-      say(ok ? 'Enquiry copied.' : 'Copying didn’t work. Your text is still in the form.', !ok);
+      say(ok ? 'Brief copied.' : local ? 'Copying failed. Download your brief to keep it.' : 'Copying failed. Your text is still here. Try sending again.', !ok);
     });
   }
 

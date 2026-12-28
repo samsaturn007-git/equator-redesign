@@ -4,95 +4,56 @@
   const EQ = window.EQ;
   if (!EQ) return;
   const { reduced } = EQ;
-  const easing = 'cubic-bezier(0.22, 1, 0.36, 1)';
-  const line = 'translateY(16px)';
-  const print = 'translateY(24px) rotate(-4deg)';
-  function installReferenceReveals(root = document) {
-    const elements = [...root.querySelectorAll('[data-reveal]')];
-    const animations = new Map();
-    const finish = element => {
-      element.dataset.revealPlayed = 'true';
-      observer?.unobserve(element);
-      animations.get(element)?.cancel();
-      animations.delete(element);
-    };
-    const observer = typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        const element = entry.target;
-        observer.unobserve(element);
-        element.dataset.revealPlayed = 'true';
-        if (reduced.matches || document.hidden || entry.boundingClientRect.bottom <= 0) finish(element);
-        else animations.get(element)?.play();
-      }
-    }, {threshold:0, rootMargin:'0px 0px 96px 0px'}) : null;
-    function animate(element, from, duration, delay, hero = false) {
-      const start = {transform:from}, end = {transform:'none'};
-      if (!hero) { start.opacity = 0; end.opacity = 1; }
-      const animation = element.animate([start,end], {duration, easing, delay:Math.min(delay,240), fill:'backwards'});
-      if (!hero) animation.pause();
-      animation.onfinish = () => finish(element);
-      animations.set(element, animation);
-    }
-    if (EQ.fresh && !reduced.matches && !document.hidden && Element.prototype.animate) {
-      for (const [selector,from,duration,stagger] of [
-        ['.hero .line','translateY(.32em)',650,75],
-        ['.fan .print',print,700,60],
-      ]) {
-        [...root.querySelectorAll(selector)].filter(el => el.offsetWidth).forEach((el,i) => {
-          animate(el, from, duration, stagger*i, true);
-        });
-      }
-    }
-    for (const el of elements) {
-      if (el.dataset.revealPlayed) continue;
-      const box = el.getBoundingClientRect();
-      if (!box.width || box.top < innerHeight || !observer || !el.animate || reduced.matches || document.hidden) {
-        finish(el);
-        continue;
-      }
-      const media = el.dataset.reveal === 'media';
-      const duration = media ? (el.closest('.tiles') ? 620 : el.closest('.strip') ? 680 : el.closest('.ring') ? 720 : 650) :
-        (el.closest('.services') ? 520 : 560);
-      const from = el.closest('.ring') ? 'translateY(-24px) rotate(4deg)' :
-        el.closest('.tiles') ? 'translateY(20px) rotate(-4deg)' : media ? print : line;
-      animate(el,from,duration,Number(el.dataset.delay || 0));
-      observer.observe(el);
-    }
-    const stop = () => {
-      observer?.disconnect();
-      for (const el of animations.keys()) finish(el);
-    };
-    let last = scrollY;
-    function catchUp() {
-      if (!animations.size) return;
-      const jump = Math.abs(scrollY - last) > innerHeight * .5;
-      last = scrollY;
-      for (const [el,a] of animations) {
-        const rect = el.getBoundingClientRect();
-        if (rect.bottom <= 0 || (jump && rect.top <= innerHeight + 96) ||
-            (a.playState === 'paused' && rect.top < innerHeight - 64)) finish(el);
-      }
-    }
-    const preference = () => { if (reduced.matches) stop(); };
-    const events = new AbortController();
-    const options = {passive:true,signal:events.signal};
-    window.addEventListener('scroll',catchUp,options);
-    window.addEventListener('resize',catchUp,options);
-    window.addEventListener('pageshow',catchUp,options);
-    document.addEventListener('focusin',e => {
-      for (const el of animations.keys()) if (el.contains(e.target)) finish(el);
-    },options);
-    reduced.addEventListener('change',preference,options);
-    return () => { events.abort(); stop(); };
+  // Two-to-three-frame offsets at 24 fps. Each layer arrives before the preceding move ends.
+  const easing = 'cubic-bezier(.16, 1, .3, 1)';
+  const active = new Set();
+  function play(el, frames, duration, delay = 0) {
+    if (!el?.animate || reduced.matches || document.hidden) return;
+    const animation = el.animate(frames, { duration, delay, easing, fill:'backwards' });
+    active.add(animation);
+    animation.onfinish = animation.oncancel = () => active.delete(animation);
   }
-  const cleanup = installReferenceReveals();
-  addEventListener('pagehide',cleanup,{once:true});
+  if (EQ.fresh) {
+    play(document.querySelector('.masthead'), {clipPath:['inset(0 0 100% 0)','inset(0)']}, 840);
+    play(document.querySelector('.orbit'), {transform:['translateY(8%) rotate(-12deg)','none']}, 1150);
+    for (const [i, el] of [...document.querySelectorAll('.hero__copy,.reel-link')].entries()) {
+      play(el, {transform:['translateY(30px)','none']}, 700, i*90);
+    }
+  }
+  if ('IntersectionObserver' in window) {
+    const views = new IntersectionObserver(entries => {
+      for (const {target, isIntersecting, boundingClientRect:rect} of entries) {
+        if (!isIntersecting) continue;
+        views.unobserve(target);
+        if (rect.top < 80 || target.matches(':focus-within')) continue;
+        const media = target.dataset.reveal === 'media';
+        const frames = media ? {clipPath:['inset(0 0 22% 0)','inset(0)']}
+          : {transform:['translateY(22px)','none']};
+        play(target, frames, media ? 900 : 640, Number(target.dataset.delay || 0));
+      }
+    }, {rootMargin:'0px 0px 30px'});
+    document.querySelectorAll('[data-reveal]').forEach(el => views.observe(el));
+  }
+  reduced.addEventListener('change', () => { if (reduced.matches) active.forEach(a => a.finish()); });
 
   // Native scrolling controls the two registered comparisons. No pins or scroll overrides.
   const {gsap,ScrollTrigger} = window;
   if (gsap && ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
-  let manualAt = null;
+  let manualAt = null, pairAt = null;
+  const match = document.querySelector('[data-match]');
+  match.addEventListener('input', () => {
+    pairAt = scrollY;
+    gsap?.killTweensOf(EQ.p,'statement');
+    EQ.p.statement = Number(match.value)/100;
+    EQ.say('p:statement');
+  });
+  EQ.hear('p:statement', () => { match.value=Math.round(EQ.p.statement*100); });
+  EQ.hear('scrubFold', progress => {
+    manualAt = scrollY;
+    gsap?.killTweensOf(EQ.p,'process');
+    EQ.p.process=progress;
+    EQ.say('p:process',true);
+  });
   const update = (scene, progress, duration) => {
     const notify = () => EQ.say('p:' + scene, scene === 'process' && manualAt !== null);
     if (gsap && !reduced.matches) {
@@ -101,14 +62,20 @@
   };
   EQ.hear('chooseStep', progress => {
     manualAt = scrollY;
-    update('process',progress,.24);
+    update('process',progress,.68);
   });
   if (gsap && ScrollTrigger) {
     const motion = gsap.matchMedia();
     motion.add('(prefers-reduced-motion: no-preference)', () => {
       ScrollTrigger.create({trigger:'.pair', start:'top 92%', end:'center 48%',
-        onUpdate:self => update('statement',self.progress,.16)});
-      ScrollTrigger.create({trigger:'.process__grid',start:'top 55%',end:'bottom 45%',
+        onUpdate:self => {
+          if(pairAt!==null && Math.abs(scrollY-pairAt)<60)return;
+          pairAt=null;
+          update('statement',self.progress,.16);
+        }});
+      ScrollTrigger.create({trigger:'.film__title',start:'top bottom',end:'center 54%',
+        onUpdate:self=>update('film',self.progress,.22)});
+      ScrollTrigger.create({trigger:'.process__grid',start:'top 70%',end:'bottom 30%',
         onUpdate:self => {
           if (manualAt !== null && Math.abs(scrollY-manualAt) < 40) return;
           manualAt = null;

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+  <g fill="#111210" transform="rotate(-28 26 26)">
+    <ellipse cx="26" cy="26" rx="25" ry="4.1"/>
+    <path id="north" d="M1.6 20.8C5 14.1 47 14.1 50.4 20.8Q49.5 17.2 47.7 14C42 7.8 10 7.8 4.3 14Q2.5 17.2 1.6 20.8ZM6.8 10C16 4.7 36 4.7 45.2 10C35.5-2.2 16.5-2.2 6.8 10Z"/>
+    <use href="#north" transform="translate(0 52) scale(1 -1)"/>
+  </g>
+</svg>

@@ -1,304 +1,268 @@
-# Equator design direction
-
-The homepage of a creative and technical agency that works in design, development, film and campaigns. It is one page in plain HTML, CSS and JavaScript, with no build step. Every value below is the value in the code.
-
-**Equator is a working name.** It is set once, at the top of `script.js`. See [Before you publish](#14-before-you-publish).
-
-| File | What it holds |
-| --- | --- |
-| `index.html` | All content, in page order |
-| `styles.css` | One block of tokens, then shared parts, then one block per section |
-| `script.js` | The lamp, navigation, studies, services, film, campaign, enquiry and entrance motion |
-| `motion.js` | Scroll: turns native scrolling into progress values that the page and the scenes read |
-| `lab.js` | The five studio experiments |
-| `scenes/` | The 3D scenes, one file each, and the engine that draws them |
-| `assets/vendor/` | The libraries, each with its licence. Nothing loads from another website |
-| `assets/` | Pictures, typefaces and icons, each with its licence |
-
-The page needs a web server, because browsers block 3D modules opened straight from a folder. Opened from a folder it shows its still pictures instead.
-
+---
+name: Equator
+description: A studio portfolio built around a vermilion sculpture, four projects and a hands-on lab.
+colors:
+  canvas: "#F8F8F6"
+  sweep: "#EBEBE9"
+  surface: "#FFFFFF"
+  ink: "#10110F"
+  muted: "#51524E"
+  divider: "#CDCFCA"
+  accent: "#FF4A1F"
+  accent-hover: "#EF4015"
+  on-accent: "#000000"
+  accent-text: "#B32609"
+  focus: "#A92400"
+  brief: "#FF5228"
+  brief-rule: "#521605"
+  control-border: "#70716E"
+  dark-control-border: "#8A8580"
+  process: "#EFEEEB"
+  process-stage: "#E6A699"
+  film-ground: "#0D141D"
+  film-caption: "#D1D7E0"
+  forest: "#172512"
+  dark-studio: "#060705"
+  night-surface-alt: "#292A27"
+  night-surface: "#1E1F1D"
+  night-muted: "#BBBCB7"
+  night-divider: "#3E403C"
+  night-accent-text: "#F87A5E"
+typography:
+  feature:
+    fontFamily: "Instrument Sans, sans-serif"
+    fontSize: "clamp(2.8rem, 7.6vw, 9rem)"
+    fontWeight: 550
+    lineHeight: 1
+    letterSpacing: "-0.04em"
+  film:
+    fontFamily: "Bodoni Moda, serif"
+    fontSize: "clamp(80px, 9vw, 174px)"
+    fontWeight: 500
+    lineHeight: 1.12
+    letterSpacing: "-0.04em"
+  metadata:
+    fontFamily: "Spline Sans Mono, monospace"
+    fontSize: "clamp(0.8125rem, 0.78rem + 0.12vw, 0.9375rem)"
+    fontWeight: 500
+    lineHeight: 1.4
+  caption:
+    fontFamily: "Instrument Sans, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 500
+    lineHeight: 1.45
+  compact:
+    fontFamily: "Instrument Sans, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 500
+    lineHeight: 1.3
+  closing:
+    fontFamily: "Syne, sans-serif"
+    fontSize: "calc(100cqi / var(--fit, 3.86))"
+    fontWeight: 600
+    lineHeight: 1.02
+    letterSpacing: "-0.045em"
+  display:
+    fontFamily: "Instrument Sans, sans-serif"
+    fontSize: "clamp(2.625rem, 2rem + 4.4vw, 6rem)"
+    fontWeight: 550
+    lineHeight: 0.97
+    letterSpacing: "-0.04em"
+  h1:
+    fontFamily: "Instrument Sans, sans-serif"
+    fontSize: "clamp(2.375rem, 1.625rem + 3.9vw, 5.75rem)"
+    fontWeight: 550
+    lineHeight: 1.01
+    letterSpacing: "-0.04em"
+  h2:
+    fontFamily: "Instrument Sans, sans-serif"
+    fontSize: "clamp(2.125rem, 1.4rem + 3vw, 4.5rem)"
+    fontWeight: 600
+    lineHeight: 1.06
+    letterSpacing: "-0.035em"
+  h3:
+    fontFamily: "Instrument Sans, sans-serif"
+    fontSize: "clamp(1.375rem, 1.15rem + 0.95vw, 2.125rem)"
+    fontWeight: 500
+    lineHeight: 1.3
+    letterSpacing: "-0.02em"
+  body:
+    fontFamily: "Instrument Sans, sans-serif"
+    fontSize: "clamp(1.0625rem, 1rem + 0.25vw, 1.25rem)"
+    fontWeight: 400
+    lineHeight: 1.45
+  control:
+    fontFamily: "Instrument Sans, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 600
+    lineHeight: 1.1
+    letterSpacing: "-0.01em"
+rounded:
+  small: "4px"
+  frame: "8px"
+  dialog: "10px"
+  panel: "0px"
+  pill: "999px"
+spacing:
+  gutter: "clamp(1.25rem, 3.45vw, 5.5rem)"
+  stack: "clamp(1.25rem, 1rem + 1vw, 2.25rem)"
+  section: "clamp(5rem, 2.5rem + 7vw, 9.5rem)"
+  tap: "max(44px, 2.75rem)"
+  control: "3rem"
+components:
+  button-primary:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.on-accent}"
+    typography: "{typography.control}"
+    rounded: "{rounded.pill}"
+    padding: "8px 24px"
+  button-primary-hover:
+    backgroundColor: "{colors.accent-hover}"
+  button-secondary:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.canvas}"
+    typography: "{typography.control}"
+    rounded: "{rounded.pill}"
+    padding: "8px 24px"
+  navigation:
+    backgroundColor: "{colors.sweep}"
+    textColor: "{colors.ink}"
+  chip:
+    backgroundColor: "{colors.sweep}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    padding: "0 12px"
+  chip-active:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.on-accent}"
+  field:
+    rounded: "{rounded.panel}"
+    padding: "8px 2px"
+    textColor: "{colors.ink}"
+  field-focus:
+    backgroundColor: "{colors.brief}"
+    textColor: "{colors.ink}"
+  project:
+    rounded: "{rounded.panel}"
+    textColor: "{colors.ink}"
+  brief:
+    backgroundColor: "{colors.brief}"
+    textColor: "{colors.ink}"
 ---
 
-## 1. The idea
+# Equator design system
 
-**A dark studio with one lamp in it, and the visitor carries the lamp.**
+## Overview
 
-Large rounded black panels sit inside a thin warm-white page edge. The work waits in low light. Moving the pointer brings it up out of the dark. Headlines, labels and buttons stay bright and still while the light does the performing. Light sections between the panels rest the eye and carry the reading.
+**Studio lighting test**
 
-The character comes from one contrast: slow, dark, atmospheric scenes against crisp, bright, fast controls.
+A black wordmark and one sculpted orange loop share a pale photographic sweep. Move the pointer and light travels across the ribs. Further down, visitors can light a model, inspect a route or see how the model became a film frame.
 
-| The page is | It is not |
+Give clients a clear route to a project brief and creative peers a direct route to the lab. Both audiences should be able to judge the work from the first four covers. Keep the names and disciplines visible while the work moves.
+
+- Custom lettering and a slotted globe
+- A loop and question mark built from the same vermilion fins
+- Full-width film, campaign proofs and hands-on experiments
+- Plain language and visible concept labels
+
+## Colors
+
+The pale gray sweep belongs to the signature. Use the slightly lighter canvas for reading and the ink background for the lab, film, services and footer. Keep the colors in the project images intact. Use the muted rose ground only for the cream carton demonstration. A blue-black ground holds Night Ferry and a deep green holds Canopy while images load.
+
+**The accent rule.** Reserve the strongest orange for the sculpture, active controls and the final brief. Use dark red for small accent text on light backgrounds and coral for small accent text on dark ones.
+
+The brief uses a warmer orange field with near-black text and an ink focus outline. Other surfaces use the focus ring from their own theme. Match the browser theme color to the opening sweep.
+
+## Typography
+
+The opening uses the original paths in `assets/icons/wordmark.svg`. Preserve the long descender of the q and the space around the globe. Keep Equator in the accessible heading.
+
+- Instrument Sans carries headings, descriptions and controls. Keep headings tight and balance the lines. Give the shorter introduction more room than a display heading.
+- Use Bodoni Moda 500 italic only for Night Ferry and its paper-to-film story. It belongs to the artwork. Pair it with the regular sans for controls and captions.
+- Spline Sans Mono distinguishes the route data and selected technical labels. Use tabular figures for changing time displays.
+- Syne in the footer matches the existing 3D letter outlines. Changing the typeface there also requires new outlines.
+- The role names in the tokens describe styles. Preserve the semantic order of headings independently.
+
+## Layout
+
+The opening uses the small viewport height. Navigation spans the top edge. The work link and the film thumbnail sit in opposite bottom corners. An overlap between the loop and the lower part of the wordmark is deliberate on wide screens. On phones, leave room for the copy below the loop.
+
+The content width stops at 104rem. Project covers use a twelve-column grid. The first row divides seven and five, the next five and seven. Align captions along the same baseline. Artwork can extend to the edges of the film and studio panels. All reading text returns to the common gutter.
+
+Bring the film and campaign together immediately after the covers. The studio lab then opens on the chrome casting opposite five experiment rows. Keep the studio table, paper-boat comparison and services together. Follow with the folding carton, the engagement options, questions and the brief.
+
+Below 1200px the 3D services board gives way to its image sequence and the campaign strip gains previous and next controls. Below 768px the menu opens as a dialog. Projects form one column, Alloy moves above the list, and each lab row opens in place. Short landscape screens use a shallower opening.
+
+## Elevation & Depth
+
+The physical objects cast the shadows. The opening has a soft contact shadow below the fins. The lamp uses matched dim, lit and depth images. Print covers and captions sit directly on their page surface. Use a dark backdrop for dialogs.
+
+### Motion and rendering
+
+- The lettering reveals over 840ms. The loop settles over 1150ms and its 144 instanced fins make a single 3.6s turn of light. Pointer movement changes the pose and lighting. Scrolling rotates and recedes the object.
+- The project images uncover from the bottom edge over 900ms. Text rises 22px over 640ms. Only play an entrance once. Do not hide content while scripts load.
+- The silent studio reel is an on-demand 16-second canvas sequence. Scrubbing, playback and exports use the same timeline. The separate Night Ferry player holds each of twelve shots for 3.5s.
+- Use pointer position to reveal a close-up on the Saltpan and Long Dusk covers. Essential details remain in the project pages. Long Dusk changes five applications in sequence, starting 60ms apart.
+- Alloy turns once over three seconds, settles and wakes on input. Use a damped rotation, with highlights from the simulated studio reflected across the fluted profile. The question mark uses the same fins as the signature and settles after each response.
+- Native scrolling drives the paper-boat comparison and the folding carton. Range inputs give direct control. A selected stage takes 680ms and holds until the visitor scrolls again. GSAP and ScrollTrigger are local.
+- Respect reduced motion on load and when it changes. Keep the still composition, make transitions immediate and leave the films under user control. Stack identifies when live physics is unavailable.
+- One shared WebGL renderer serves the visible scenes. Release distant scenes, skip stationary frames and pause hidden tabs. Keep the image or text in place until a live frame exists. Restore it on context loss.
+
+## Shapes
+
+Use square edges for work covers, full-width surfaces and campaign layouts. Small radii belong to contained media. Keep brief fields on underlines. Pill shapes indicate controls, filters or selected choices. A circle holds a single playback, navigation or close icon.
+
+## Components
+
+| Part | Behavior |
 | --- | --- |
-| Cinematic: real scenes with a believable light source | Murky, or hard to read |
-| Confident: a few large words, set tight, on the left | Shouting, all capitals or extra bold |
-| Playful to touch: work and experiments answer the visitor | A game, a puzzle or a hidden menu |
-| Exact: shared corners, aligned edges, instant controls | Technical decoration such as fake coordinates |
+| Header | Text links, current-section underline and a high-contrast project action. Return the bar on upward scrolling and keyboard focus. Cmd/Ctrl + K opens the grouped section menu. Arrows move between links and Escape dismisses it. |
+| Project | Offer both gallery and compact index layouts. One link wraps the image, title, discipline and arrow. The first two studies have shareable dialog links. The last two link directly to their working examples. |
+| Studio lab | Drag Alloy or use arrow keys. Home resets it. Each of the five rows opens an experiment with controls and a short instruction. Escape returns to its row. |
+| Service preview | Show the active picture with labeled selectors. Support swiping and direct selection. Each expanded service explains its scope and can preselect a discipline in the brief. |
+| Campaign | Keep the five applications readable. A day change travels across them in 60ms steps. Mark the active format with a colored rule and title. Open it to inspect the original artwork in a dialog with previous and next buttons. Return focus to the caption on close. |
+| Process | The range displays the folding percentage. Three named stages work independently, including in still mode. |
+| Questions | Native disclosures let visitors compare answers. Keep the interactive sculpture decorative. |
+| Brief | Service checkboxes, a removable working arrangement and an editable description. Focus the first invalid field. In local mode save the draft for the tab, with Clear and Undo. If storage is blocked keep editing and downloading available. |
+| Controls | Provide at least 44px touch targets. Use a visible focus outline. Preserve labels on hover and expose selected or disabled state to assistive technology. |
 
-### Where it comes from
+### Files and assets
 
-- **Lain** (first influence): near-black surfaces, a calm statement, small monospace labels and a lot of empty space. Its bracketed buttons, wording and logo style are not used.
-- **Griflan Labs** (second influence): cream text on black, one red action, and a studio that shows its experiments. Its line globe, ruled grid and mascot are not used.
-- **The approved lead reference**: panel shape, type scale, spacing and the order of light and dark sections. Its teal, photographs and company facts are replaced.
+Serve the root over HTTP with `python3 -m http.server 4277 --bind 127.0.0.1`. The page needs no build step. Static content lives in `index.html`, tokens and states in `styles.css`, interactions in `script.js`, movement in `motion.js`, film editing in `reel.js` and experiments in `lab.js`.
 
-## 2. The lamp
+| Module in scenes | Responsibility |
+| --- | --- |
+| main, engine | Deferred startup, shared renderer, adaptive resolution and fallbacks |
+| orbit, question | Instanced fins and lighting for the signature and the questions section |
+| alloy | Fluted trefoil, baked vertex occlusion, chrome shader and rotation |
+| relief, finish | Studio table, Night Ferry lake and finishing pass |
+| pair | Boat comparison |
+| board, slab | Services preview |
+| process, carton | Folding carton |
+| stack, name | Carton and footer physics |
 
-This is the page's signature. A dim picture and a lit picture of the same scene are rebuilt in depth from a third picture that stores distance. The lamp is a point in that space, so it lights the near side of things, and objects throw soft shadows as it passes.
+The two orbit WebPs come from the same original 1600 × 1400 render of `scenes/orbit.js`, with an 800 × 700 derivative. The lab casting and question mark use renders from their own scenes. The three fold WebPs come from the process scene at progress 0.24, 0.51 and 1.0. Each new render has a JSON source record. Other raster assets are inherited from this project at commit `0b59b80` under the same paths in `assets/images`. The reel draws on that imagery and the new vector wordmark. The original artwork sources outside the repository are unverified.
 
-Without 3D, a soft round mask shows the lit picture where the lamp is. Both versions use the same position, so they always agree.
+Instrument Sans, Bodoni Moda, Spline Sans Mono and Syne are local fonts. Keep their licenses with the files. Preserve the supplied vendor licenses for Three.js, postprocessing, cannon-es and GSAP. The [GSAP Standard License](https://gsap.com/standard-license) applies to GSAP and ScrollTrigger.
 
-- It appears twice, in the opening and on the film title. Do not add it anywhere else. The Stack experiment has a lamp of its own, which cannot be moved.
-- One light per panel, always inside a black panel with the large corner.
-- It reveals real detail in a real scene. It is never a glow on an empty background.
-- At rest it sits on the main subject, so the panel is complete before anyone touches it.
-- The light is warm white. Orange-red belongs to actions and artwork.
-- It follows a pointer, a sideways drag on touch, and the arrow keys. When the pointer leaves, it returns in 700ms.
-- On load it glides in from the side for 800ms and settles on the Saltpan carton. Scrolling draws it to the boat's lantern in the opening.
-- In the opening, the words Design, Development, Film and Campaigns move it to Saltpan, Canopy, Night Ferry and Long Dusk.
-- With reduced motion it ignores the pointer, and the words switch it at once.
+The import map points at a compact bundle of the supplied Three.js sources. To rebuild it after a library change, run `npx -y esbuild@0.28.2 assets/vendor/three/three.module.js --bundle --format=esm --minify --legal-comments=inline --outfile=assets/vendor/three/three.module.min.js`. Keep the matching source modules beside the bundle.
 
-In the still version the lamp radius is 27% of the panel width, or 40 to 42% on phones.
+### Before publishing
 
-## 3. Colour
+Confirm the working name, the service and pricing language, process, engagement options, and rights to the artwork. Renaming requires updating the SVGs, static HTML, metadata, reel and the name in `script.js`. Confirm contact and privacy details before collecting enquiries.
 
-The page has a fixed order of light and dark sections. There is no theme switch. A section picks its set with `data-theme`.
+The endpoint in `script.js` is empty. The default form copies text or downloads a local file. When available, sessionStorage holds the current draft including optional contact details in this tab under `equator.brief.v1`. Clearing the draft removes the saved copy. A configured endpoint disables local autosave. A configured endpoint must accept a multipart POST and return a successful HTTP status on receipt. Test both success and retry before launch.
 
-| Token | Light | Dark | Use |
-| --- | --- | --- | --- |
-| `--color-canvas` | `#FBF6ED` | `#070503` | Page and panels |
-| `--color-surface` | `#FFFDFA` | `#120F0B` | Cards and fields |
-| `--color-surface-alt` | `#EFEBE1` | `#1D1A16` | Chips, question rows, the navigation bar, empty frames |
-| `--color-text` | `#14110B` | `#EFEAE4` | Text, secondary button |
-| `--color-text-muted` | `#504D45` | `#A29E98` | Supporting text |
-| `--color-divider` | `#DBD7CE` | `#312D29` | Dotted rules |
-| `--color-control-border` | `#6C6860` | `#8A8580` | Control outlines, large resting words |
-| `--color-accent` | `#F0441C` | `#F0441C` | Primary action, selected state |
-| `--color-accent-hover` | `#DA370E` | `#FF6A49` | Primary action under a pointer |
-| `--color-on-accent` | `#000000` | `#000000` | Text on the accent |
-| `--color-accent-text` | `#7B1700` | `#F87A5E` | Small accent text, plus signs, errors |
-| `--color-focus-ring` | `#A92400` | `#F96C4D` | Keyboard focus |
+## Do's and Don'ts
 
-Rules:
+### Do
 
-- Orange-red marks something you can do or something you have chosen. The only exceptions are the small square in each label, the plus signs and the artwork.
-- Text on orange-red is always black.
-- The four services share one accent. Do not give each its own colour.
-- Sections use tokens only, never a colour value. The resting service words in the enquiry are an even mix of the text and supporting text colours, so they read as choices and not as disabled words.
+- **Do** identify concept work at the point where people encounter it.
+- **Do** keep project names and controls outside the moving artwork.
+- **Do** verify the signature at rest, during motion and with WebGL disabled.
 
-## 4. Type
+### Don't
 
-Two families, both served from `assets/fonts` under the SIL Open Font License.
-
-- **Syne** for everything people read.
-- **Spline Sans Mono** for labels, times, distances and other figures. Syne's default figures are old-style and sit unevenly, so important numbers use the mono.
-
-| Style | Size | Weight | Line height | Tracking |
-| --- | --- | --- | --- | --- |
-| Display | `clamp(2.5rem, 1.5rem + 5.8vw, 8rem)` | 600 | 1 | -0.045em |
-| H1 | `clamp(2.375rem, 1.5rem + 3.9vw, 5.75rem)` | 600 | 1 | -0.045em |
-| H2 | `clamp(2.125rem, 1.4rem + 3vw, 4.5rem)` | 500 | 1.06 | -0.03em |
-| H3 | `clamp(1.375rem, 1.15rem + 0.95vw, 2.125rem)` | 500 | 1.2 | -0.02em |
-| Body | `clamp(1.0625rem, 1rem + 0.25vw, 1.25rem)` | 400 | 1.5 | 0 |
-| Small | `0.9375rem` | 400 to 500 | varies | 0 |
-| Label (mono, capitals) | `clamp(0.8125rem, 0.78rem + 0.12vw, 0.9375rem)` | 500 | 1.1 | 0.02em |
-
-The footer name is the one exception. It is measured and scaled to fill the width of its panel, so any name fits.
-
-Spline Sans appears only as lettering inside the concept artwork. The page does not load it. Its files and licence stay in the project because the artwork uses it.
-
-## 5. Shape and space
-
-| Token | Value | Use |
-| --- | --- | --- |
-| `--radius-1` | 4px | Small marks |
-| `--radius-2` | 20px | Cards, frames, fields |
-| `--radius-3` | 28px | Black panels, question rows |
-| `--radius-pill` | 999px | Buttons, labels, chips, round controls |
-| `--space-section` | `clamp(5rem, 2.5rem + 7vw, 9.5rem)` | Above and below sections |
-| `--space-gutter` | `clamp(1.25rem, 0.85rem + 1.7vw, 2.75rem)` | Inside edges |
-| `--space-stack` | `clamp(1.25rem, 1rem + 1vw, 2.25rem)` | Between related blocks |
-| `--edge` | 8px, 12px from 768px, 16px from 1200px | The page edge around panels |
-| `--content` | 90rem | Widest content |
-| `--tap` | 2.75rem (44px) | Smallest control |
-| `--control` | 3.25rem | Buttons |
-| `--round` | 3.5rem | Round buttons |
-
-There are no shadows on the page and no thin outlines around cards. Depth comes from the pictures and from light against dark.
-
-## 6. Shared parts
-
-- **Primary button.** Orange-red pill, black text. One per view where possible. "Start a project" is always the main action.
-- **Secondary button.** Pill in the section's text colour: black on light, warm white on dark.
-- **Round button.** Icon only, with a spoken name. Outlined, or filled for the most useful one in a group.
-- **Label.** Mono capitals in a pill with a small orange-red square. It names the kind of thing below it. "Concept work" is a label and must stay visible. Do not put one above every heading out of habit.
-- **Chip and switch.** Chips filter, and switches choose one of two or three. The selected one turns orange-red.
-- **Card.** 20px corners. Pictures carry their caption underneath. Ways to work cards use the surface colour.
-- **Close-up.** The class `close-up` enlarges a picture inside its frame to show one part of it. `--zoom` sets how much, `--from` the corner that stays put and `--at` the crop. The Design and Campaigns tiles in the services heading use it, and so does the second Design preview.
-- **Text box.** The project field starts at 9.5rem and grows with the text up to 22rem, then scrolls. It has no resize handle. Browsers that cannot grow a field keep it at its starting size and scroll inside it.
-- **Icons.** Phosphor Light only, from the font file. Do not draw new ones.
-- **Rules between rows.** 2px dotted, in the divider colour.
-
-Pressing a control scales it to 0.98. Hover effects apply only to devices with a real pointer.
-
-## 7. Section by section
-
-| # | Section | Surface | What it does |
-| --- | --- | --- | --- |
-| 1 | Opening | Dark panel, held | The lamp over a studio table holding all four concept studies. Scrolling moves the camera in, slides loose salt across the table and takes the light to the boat |
-| 2 | Agency statement | Light | Words come forward and brighten in reading order. A paper boat turns into its film frame, from bow to stern |
-| 3 | Selected work | Dark panel, held | Four solid pictures on a shallow arc. The row travels as you scroll. Arrows and Tab move it too |
-| 4 | Services | Dark panel | Four names that open one at a time. The preview is a solid board that turns round to its next service |
-| 5 | Interactive lab | Light, dark stage | Salt, Weight, Wake, Shadow and Stack |
-| 6 | Film showcase | Dark panel, held | Low over dark water, then up towards the boat while the mist parts and the lantern takes hold. The player opens in the same panel |
-| 7 | Campaign in focus | Light | Long Dusk in five formats, dealt from one stack. Choosing an evening changes every one, and a marker points to that evening's fold on the programme |
-| 8 | Process | Dark panel, held | One printed sheet folds into a closed Saltpan carton in three steps |
-| 9 | Ways to work | Light | Three cards that turn over between what you get and what we need. "Start a project" carries the choice into the enquiry |
-| 10 | Questions | Light | Five answers. More than one can be open |
-| 11 | Enquiry | Dark panel | A sentence made of the four services, which doubles as the form's choices |
-| 12 | Footer | Dark panel | The concept work statement, links and the name as solid letters you can push over. They stand up again |
-
-**Held panels.** A held panel stays in place while its scene plays, using CSS `position: sticky`. The page still scrolls normally.
-
-| Panel | Extra scroll | On phones |
-| --- | --- | --- |
-| Opening, film | 120% of the window height | 60% |
-| Selected work | 200%, or 150% below 1200px | Not held. Pictures stack and lie flat as they arrive |
-| Process | 180% | 90% |
-
-Nothing is held in windows under 620px tall or with reduced motion.
-
-**Navigation.** The full set of links sits in the opening. After that, a small pill bar appears when you scroll up and hides when you scroll down. Below 600px it fills the width and its menu button shows only the icon. The menu fills the screen, keeps focus inside, closes with Escape and returns focus to the button that opened it.
-
-**The studies.** Saltpan and Canopy open as full-size dialogs. Canopy is a working trail guide with filters, and the same guide runs inside the Development preview. Night Ferry and Long Dusk link to their own sections.
-
-**The tile in the services heading** shows the open service: a paper boat, a map, a lantern or a chair. It must read as a photograph. A flat orange-red shape at this size looks like an on/off switch.
-
-### The experiments
-
-| Name | What you do | Keys |
-| --- | --- | --- |
-| Salt | Press and hold to pour. Each grain finds its own slope | Space pours, arrows move the spout |
-| Weight | Type a word of up to ten letters. Letters grow heavier near the pointer | Left and right arrows move the weight |
-| Wake | Draw across the water and watch ripples meet | Enter drops a ripple |
-| Shadow | Drag the sun to stretch the chair's shadow. At 0° it gets dark | Arrows move the sun |
-| Stack | Pick up a salt carton, let it go and build. Six cartons have weight and friction | Left and right arrows choose a carton. Space picks it up and drops it. While it is held, arrows move it and Page Up and Page Down move it further |
-
-Each one draws only while something is moving, it is on screen and it is not paused. The small tiles are drawn by the same code, except the Stack tile, which is a picture. A still copy of a finished drawing stays behind the live one, so the stage never goes blank.
-
-### The film
-
-Twelve stills, 3.5 seconds each, 42 seconds in total, with no sound. It never starts by itself. It pauses when it leaves the screen and ends with "Play again". It has previous, play and next buttons, a marker for every shot, a slider below 1100px and a full-screen button.
-
-## 8. The 3D scenes
-
-| File | Scene | Library parts |
-| --- | --- | --- |
-| `engine.js` | One renderer for the whole page | Three.js |
-| `relief.js` | Studio table and Night Ferry lake | Three.js, postprocessing |
-| `finish.js` | Bloom, focus blur and grain for those two | postprocessing |
-| `pair.js` | Paper boat to film frame | Three.js |
-| `work.js`, `board.js`, `slab.js` | The work row, the services board and the solid board both are made from | Three.js |
-| `process.js`, `carton.js` | The folding carton, from its own printed sheet of 360 × 288mm | Three.js |
-| `stack.js` | Six cartons on a table | Three.js, cannon-es |
-| `name.js` | Footer letters | Three.js, cannon-es |
-
-| Library | Version | Job | Licence |
-| --- | --- | --- | --- |
-| Three.js | 0.187.0 | 3D | MIT |
-| postprocessing | 6.39.6 | Film-like finish | Zlib |
-| cannon-es | 0.20.0 | Weight, friction and collisions | MIT |
-| GSAP with ScrollTrigger and SplitText | 3.15.1 | Scroll progress and word splitting | GSAP Standard License, not open source |
-
-How they behave:
-
-- One renderer draws each scene in turn and copies the frame to that scene's own canvas. Browsers limit how many 3D canvases a page may have, and this uses one.
-- A scene loads shortly before it is needed and is removed when it is far away.
-- A scene draws only while something in it changes. At rest only the film's water moves.
-- If frames stay slow, the finish goes first, then the number of pixels.
-- Every scene stands exactly over a still picture or real text. If 3D is missing, fails or is taken away by the browser, the still shows again.
-- **Handover.** The first frame of a scene is prepared before it reaches the screen. `is-live` starts the canvas, `is-covered` hides the still, and only once the canvas is fully opaque. In the opening and the paper boat the canvas fades in over 600ms. Where the live outline differs from the still (work, film, carton, footer name) both swap in one frame. Never hide a still on `is-live`, or the panel blinks dark.
-- Salt never lies behind words. Crystals shrink away near text and buttons, and the table keeps 28px clear above the supporting line.
-
-## 9. Motion
-
-One curve for most movement: `cubic-bezier(0.22, 1, 0.36, 1)`. Things that turn over use `cubic-bezier(0.65, 0, 0.35, 1)`, because they start and stop at rest.
-
-| Movement | Value | Used for |
-| --- | --- | --- |
-| Opening lines | 24px rise, 720ms, 80ms apart | Headline, line, buttons |
-| Opening light | 800ms | The lamp |
-| Rise | 24px, 600ms | Headings, cards |
-| Slide | 32px, 560ms | Service names, questions, menu links |
-| Picture | From 1.06 to full size, 740ms | Large pictures |
-| Letters | 28px, 620ms, at most 240ms apart | Footer name without 3D |
-| Turn | 620 to 640ms | Ways cards, services board |
-| Study | 600ms open, 420ms close | A picture grows into its study |
-| Controls | 120 to 320ms | Colour, position and opacity |
-| Scroll | Follows within 350ms | Held scenes and scroll-linked movement |
-
-Rules:
-
-- Every entrance plays once. Scrolling back up, resizing or reloading halfway down the page never replays or hides anything.
-- Entrances move only position, size and opacity. The finished state is the default, so nothing depends on a script to become visible.
-- Scrolling is never taken over. Vertical swipes always scroll the page, even over the lamp and the experiments.
-- Page positions are measured again only after scrolling has ended. Measuring earlier stops a smooth scroll halfway.
-- With reduced motion, everything is in place at once, no 3D scene moves, the film opens as stills and the experiments change in single steps. Switching the setting while the page is open works immediately.
-
-## 10. Small and unusual screens
-
-- **Below 768px** the opening uses its own tall picture, with the scene at the top and the headline below it. Work pictures stack in one column, and each has a text link instead of a round button. Services become a normal list.
-- **Portrait tablets** use the tall opening and film pictures and the phone layout for the process, with the words above the carton.
-- **Below 1024px** the links in the opening become a menu button.
-- **Low windows** (under 780px tall and wider than they are tall) take the H1 size for the opening headline, so both buttons still fit on the first screen. The camera moves less there, so the cartons stay below the menu.
-- **Squarer windows** keep the whole width of the opening scene and fade its lower edge, so the scene never slides under the headline.
-- **Lettering is never cut at the end of a camera move.** `scenes/relief.js` works out the last frame of the opening for each window. In the wide picture the right edge falls between the orange ticket and the trail leaflet, and the poster title has gone dark before it leaves the frame. In the tall picture the camera stops while the boat and the leaflet are both whole.
-- **The whole boat stays in the film panel** for the whole hold, with at least 22px of water beside both ends.
-- **Very wide windows** let the opening text move out to 108rem, so it stays clear of the boat.
-
-Checked at 320, 360, 390, 768, 1024, 1280, 1440 and 1920px wide, at 1440 × 700 and at 844 × 390.
-
-## 11. Accessibility
-
-- Text contrast is at least 4.5:1, and 3:1 for large text. On pictures it was measured against the real pixels behind the words.
-- The film's lower edge is darkened because the lantern's reflection sits behind the note there. Keep that if the picture changes.
-- Every control is at least 44 × 44px and works by keyboard.
-- 3D canvases are hidden from screen readers. The real text, links and picture descriptions stay in the page beneath them.
-- Focus is a 2px ring with a gap. A skip link comes first.
-- Dragging always has a button or key alternative.
-- Form errors are written beside the field, linked to it, and the first one receives focus.
-- Without JavaScript all text, services, studies and film stills are readable, and controls that need the script are inactive or hidden. The experiments and sending an enquiry need JavaScript, and the page says so.
-
-## 12. Pictures and voice
-
-**Pictures.** All scenes were made for this project with a local renderer, apart from one photograph. Lamps, plants, wood and similar parts come from Poly Haven (CC0). The Canopy leaves are a CC0 photograph by Jaimie Phillips on Wikimedia Commons. New pictures should have one light source, deep shadow, real materials and one clear subject. Small versions for phones are in `assets/images/small`.
-
-A crop must never cut through lettering. In small frames, show an object or a detail without words. The programme and ticket sit at 78% down the picture in portrait frames and at 93% in 4:3 frames. If that crop changes, move the evening marker too: the folds are at 9, 22 and 36% of the frame, set in `script.js`.
-
-A lamp scene needs six files: lit, dim and depth, each wide and tall. All three must match in size, camera and crop, and the camera values at the top of `scenes/relief.js` must match the picture. The points listed there as `marks` and `whole` decide how the view may be cut, so measure them again for a new picture. The lake shares one smooth depth across the boat, post and lantern, so that they move as one piece.
-
-**Voice.** Short, plain sentences that say what a thing is or does. Say "you" and "we". Use curved apostrophes (’) in page copy. Every concept project is called concept work. Do not invent clients, quotes, awards, people, prices, schedules or results.
-
-## 13. Differences from the reference layout
-
-The page follows the approved references' proportions closely. These differences are deliberate:
-
-| Where | Difference | Why |
-| --- | --- | --- |
-| Opening | Text sits wider on very wide windows, and the headline is smaller in low ones | Keeps words off the scene and buttons on the first screen |
-| Services | The panel is taller | The preview keeps the 4:5 shape of the artwork |
-| Campaign | The section is taller | Captions sit under the pictures, so the artwork is never covered |
-| Campaign, Social card | Any lettering drawn by the page is Syne, not Spline Sans | The page loads two text families only |
-| Process | Portrait tablets use the phone layout | A carton beside the words would be too small to follow |
-| Ways to work | Taller cards | Each has a back with the same amount of content |
-| Enquiry | The sentence is wider, at about 87% of the panel instead of 73% | Each service carries its own choice mark at full headline size |
-| Footer | Taller | The name fills the full width and needs room to fall |
-
-## 14. Before you publish
-
-The page still contains placeholders for real facts. Check each one.
-
-1. **Name and logo.** "Equator" is a working name set in type, not a logo. Change `name` at the top of `script.js`, and also the name in `index.html`, which search engines and visitors without JavaScript see.
-2. **Enquiries go nowhere yet.** Set `enquiryEndpoint` at the top of `script.js` to an address that accepts a POST request. Until then the form sends nothing, says so, keeps the text and offers to copy it. "Thank you" appears only after the address confirms it received the enquiry.
-3. **Contact details.** No email, phone, address, social links or privacy notice were supplied, so none are shown. The form collects a name and an email address, so you will probably need a privacy notice.
-4. **Concept projects.** Saltpan, Canopy, Night Ferry and Long Dusk are invented. So are the trail names and distances, the film titles, evenings and start times. Keep the concept labels until real work replaces them.
-5. **What you offer.** The service lists, the three ways to work, the process and the five answers are sensible drafts. Confirm that they match how you work, especially the answers about price and working with a client's team.
-6. **GSAP licence.** GSAP is free to use on websites, including commercial ones, but under its own terms: https://gsap.com/standard-license. Read them if the site ever becomes part of a product that builds animations without code.
+- **Don't** add client credits, sales results or contact details without evidence.
+- **Don't** require dragging, hovering or scrolling through a sequence to reach a project.
+- **Don't** show a delivery confirmation until the receiving service accepts the brief.
